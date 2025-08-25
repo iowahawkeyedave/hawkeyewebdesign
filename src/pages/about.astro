@@ -1,0 +1,265 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+
+const teamMembers = [
+  {
+    name: "Alex Johnson",
+    role: "Founder & Lead Designer",
+    bio: "With over 8 years of experience in web design, Alex brings a keen eye for aesthetics and user experience to every project.",
+    skills: ["UI/UX Design", "Branding", "Typography", "User Research"]
+  },
+  {
+    name: "Sarah Mitchell",
+    role: "Senior Developer",
+    bio: "Full-stack developer passionate about creating fast, scalable web applications using the latest technologies.",
+    skills: ["React", "Node.js", "Database Design", "API Development"]
+  },
+  {
+    name: "Mike Rodriguez",
+    role: "SEO Specialist",
+    bio: "Digital marketing expert focused on helping businesses improve their online visibility and drive organic traffic.",
+    skills: ["SEO Strategy", "Analytics", "Content Marketing", "Technical SEO"]
+  }
+];
+
+const values = [
+  {
+    title: "Quality First",
+    description: "We never compromise on quality. Every project receives our full attention to detail and commitment to excellence.",
+    icon: "⭐"
+  },
+  {
+    title: "Client-Focused",
+    description: "Your success is our success. We work closely with you to understand your goals and deliver solutions that exceed expectations.",
+    icon: "🎯"
+  },
+  {
+    title: "Innovation",
+    description: "We stay ahead of the curve, incorporating the latest technologies and design trends to keep your website modern.",
+    icon: "🚀"
+  },
+  {
+    title: "Transparency",
+    description: "Clear communication and honest pricing. You'll always know what we're working on and what it costs.",
+    icon: "💎"
+  }
+];
+
+const milestones = [
+  { year: "2019", event: "Founded Hawkeye Web Design" },
+  { year: "2020", event: "Completed 25+ successful projects" },
+  { year: "2021", event: "Expanded team and services" },
+  { year: "2022", event: "Reached 75+ satisfied clients" },
+  { year: "2023", event: "Launched advanced e-commerce solutions" },
+  { year: "2024", event: "100+ projects milestone achieved" }
+];
+---
+
+<Layout 
+  title="About Us - Hawkeye Web Design"
+  description="Learn about our team, mission, and the story behind Hawkeye Web Design. We're passionate about creating exceptional web experiences."
+>
+  <Header />
+  
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 via-black-900 to-black-950">
+      <div class="container-max">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-fade-in">
+            About <span class="gradient-text">Hawkeye</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gold-200 mb-8 leading-relaxed animate-slide-in-left">
+            We're a passionate team of designers, developers, and digital strategists 
+            dedicated to creating exceptional web experiences that drive real results.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="section-padding bg-black-900">
+      <div class="container-max">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-4xl font-bold mb-6">
+              Our <span class="gradient-text">Story</span>
+            </h2>
+            <div class="space-y-4 text-gold-200 leading-relaxed">
+              <p>
+                Founded in 2019, Hawkeye Web Design began with a simple mission: to help businesses 
+                establish a powerful online presence that truly represents their brand and drives growth.
+              </p>
+              <p>
+                What started as a small design studio has evolved into a full-service web development 
+                agency, but our core values remain the same. We believe that great web design isn't 
+                just about making things look beautiful—it's about creating meaningful connections 
+                between businesses and their customers.
+              </p>
+              <p>
+                Today, we've had the privilege of working with over 100 businesses, from local 
+                startups to established enterprises, helping them achieve their digital goals and 
+                grow their online presence.
+              </p>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <div class="bg-gradient-to-br from-gold-400/10 to-gold-600/10 rounded-lg p-8 border border-gold-600/20">
+              <h3 class="text-2xl font-bold text-gold-400 mb-6">Our Mission</h3>
+              <blockquote class="text-gold-200 text-lg italic mb-6">
+                "To empower businesses with exceptional web experiences that not only look stunning 
+                but also drive measurable results and lasting success."
+              </blockquote>
+              <div class="text-gold-300">
+                — Alex Johnson, Founder
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 to-black-900">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Our <span class="gradient-text">Values</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            The principles that guide everything we do
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {values.map((value) => (
+            <Card client:load className="bg-black-800/50 border-gold-600/20 hover:border-gold-400/40 transition-all duration-300 text-center">
+              <CardHeader>
+                <div class="text-4xl mb-4">{value.icon}</div>
+                <CardTitle className="text-gold-400 text-xl">{value.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-gold-200">
+                  {value.description}
+                </CardDescription>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding bg-black-800">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Meet Our <span class="gradient-text">Team</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            The talented individuals behind your success
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {teamMembers.map((member) => (
+            <Card client:load className="bg-black-900/50 border-gold-600/20 hover:border-gold-400/40 transition-all duration-300">
+              <CardHeader className="text-center">
+                <div class="w-24 h-24 bg-gradient-to-r from-gold-400 to-gold-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span class="text-3xl font-bold text-black-950">{member.name.charAt(0)}</span>
+                </div>
+                <CardTitle className="text-gold-400 text-xl">{member.name}</CardTitle>
+                <CardDescription className="text-gold-300 font-medium">
+                  {member.role}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p class="text-gold-200 mb-4 text-center">
+                  {member.bio}
+                </p>
+                <div class="flex flex-wrap gap-2 justify-center">
+                  {member.skills.map((skill) => (
+                    <span class="px-2 py-1 bg-gold-400/10 text-gold-400 text-xs rounded-full border border-gold-400/20">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section-padding bg-black-900">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Our <span class="gradient-text">Journey</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            Key milestones in our growth story
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <div class="relative">
+            <!-- Timeline line -->
+            <div class="absolute left-1/2 transform -translate-x-px h-full w-0.5 bg-gold-600/30"></div>
+            
+            <div class="space-y-8">
+              {milestones.map((milestone, index) => (
+                <div class={`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
+                  <div class={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                    <div class="bg-black-800 border border-gold-600/20 rounded-lg p-6">
+                      <div class="text-2xl font-bold text-gold-400 mb-2">{milestone.year}</div>
+                      <div class="text-gold-200">{milestone.event}</div>
+                    </div>
+                  </div>
+                  
+                  <!-- Timeline dot -->
+                  <div class="w-4 h-4 bg-gold-400 rounded-full border-4 border-black-900 relative z-10"></div>
+                  
+                  <div class="w-5/12"></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-gold-400 to-gold-600">
+      <div class="container-max text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-black-950 mb-4">
+          Ready to Work Together?
+        </h2>
+        <p class="text-xl text-black-800 mb-8 max-w-2xl mx-auto">
+          We'd love to learn about your project and discuss how we can help bring your vision to life.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/contact"
+            class="inline-flex items-center justify-center px-8 py-4 bg-black-950 text-gold-400 text-lg font-semibold rounded-lg hover:bg-black-800 transition-all duration-200"
+          >
+            Start a Conversation
+          </a>
+          <a 
+            href="/portfolio"
+            class="inline-flex items-center justify-center px-8 py-4 border-2 border-black-950 text-black-950 text-lg font-semibold rounded-lg hover:bg-black-950 hover:text-gold-400 transition-all duration-200"
+          >
+            View Our Work
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

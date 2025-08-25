@@ -1,16 +1,258 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 
+const services = [
+  {
+    title: "Web Design",
+    description: "Beautiful, user-friendly designs that capture your brand's essence and engage your audience.",
+    icon: "🎨",
+    features: ["Responsive Design", "User Experience", "Brand Identity", "Visual Design"]
+  },
+  {
+    title: "Web Development",
+    description: "Fast, secure, and scalable websites built with the latest technologies and best practices.",
+    icon: "💻",
+    features: ["Custom Development", "E-commerce", "CMS Integration", "Performance Optimization"]
+  },
+  {
+    title: "SEO Optimization",
+    description: "Improve your search rankings and drive organic traffic to your website.",
+    icon: "📈",
+    features: ["Technical SEO", "Content Strategy", "Local SEO", "Analytics & Reporting"]
+  }
+];
+
+const testimonials = [
+  {
+    name: "Sarah Johnson",
+    company: "Johnson's Bakery",
+    text: "Hawkeye Web Design transformed our online presence. Our website is beautiful and our sales have increased by 150%!",
+    rating: 5
+  },
+  {
+    name: "Michael Chen",
+    company: "Chen Law Firm",
+    text: "Professional, responsive, and delivered exactly what we needed. Our clients love the new website.",
+    rating: 5
+  },
+  {
+    name: "Emily Rodriguez",
+    company: "Rodriguez Consulting",
+    text: "The team at Hawkeye exceeded our expectations. Great design and excellent communication throughout the project.",
+    rating: 5
+  }
+];
+
+const stats = [
+  { number: "100+", label: "Projects Completed" },
+  { number: "98%", label: "Client Satisfaction" },
+  { number: "5+", label: "Years Experience" },
+  { number: "24/7", label: "Support Available" }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout 
+  title="Hawkeye Web Design - Professional Web Design & Development Services"
+  description="Transform your online presence with custom web design and development. We create beautiful, high-performance websites that drive results for your business."
+>
+  <Header />
+  
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-black-950 via-black-900 to-black-950">
+      <!-- Background Pattern -->
+      <div class="absolute inset-0 opacity-5">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(245, 158, 11, 0.3) 1px, transparent 0); background-size: 50px 50px;"></div>
+      </div>
+      
+      <div class="container-max section-padding py-24 md:py-32">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+            <span class="gradient-text">Precision</span> Web Design
+            <br>
+            That <span class="gradient-text">Delivers</span>
+          </h1>
+          
+          <p class="text-xl md:text-2xl text-gold-200 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-in-left">
+            We create stunning, high-performance websites that capture your brand's essence 
+            and drive real business results. From concept to launch, we're your trusted digital partner.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 animate-slide-in-right">
+            <Button client:load className="bg-gradient-to-r from-gold-400 to-gold-600 text-black-950 hover:from-gold-500 hover:to-gold-700 px-8 py-4 text-lg font-semibold">
+              Get Started Today
+            </Button>
+            <Button client:load variant="outline" className="border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-black-950 px-8 py-4 text-lg">
+              View Our Work
+            </Button>
+          </div>
+          
+          <!-- Stats -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
+            {stats.map((stat, index) => (
+              <div class="text-center animate-fade-in" style={`animation-delay: ${index * 0.1}s`}>
+                <div class="text-3xl md:text-4xl font-bold text-gold-400 mb-2">{stat.number}</div>
+                <div class="text-gold-200 text-sm">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding bg-black-900">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Our <span class="gradient-text">Services</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            Comprehensive web solutions tailored to your business needs
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {services.map((service) => (
+            <Card client:load className="bg-black-800/50 border-gold-600/20 hover:border-gold-400/40 transition-all duration-300 group hover:transform hover:scale-105">
+              <CardHeader>
+                <div class="text-4xl mb-4">{service.icon}</div>
+                <CardTitle className="text-gold-400 text-2xl mb-2">{service.title}</CardTitle>
+                <CardDescription className="text-gold-200">
+                  {service.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul class="space-y-2">
+                  {service.features.map((feature) => (
+                    <li class="flex items-center text-gold-300 text-sm">
+                      <span class="w-2 h-2 bg-gold-400 rounded-full mr-3"></span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 to-black-900">
+      <div class="container-max">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+              Why Choose <span class="gradient-text">Hawkeye</span>?
+            </h2>
+            <p class="text-xl text-gold-200 mb-8">
+              We combine technical expertise with creative vision to deliver websites 
+              that not only look amazing but perform exceptionally.
+            </p>
+            
+            <div class="space-y-6">
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 bg-gold-400 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <span class="text-black-950 text-sm font-bold">✓</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gold-400 mb-2">Custom Design & Development</h3>
+                  <p class="text-gold-200">Unique solutions tailored specifically to your business needs and goals.</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 bg-gold-400 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <span class="text-black-950 text-sm font-bold">✓</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gold-400 mb-2">Lightning-Fast Performance</h3>
+                  <p class="text-gold-200">Optimized for speed and search engines to maximize your online visibility.</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 bg-gold-400 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <span class="text-black-950 text-sm font-bold">✓</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gold-400 mb-2">Ongoing Support & Maintenance</h3>
+                  <p class="text-gold-200">We're here for the long haul with continuous support and updates.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <div class="gradient-border p-8 bg-black-900 rounded-lg">
+              <h3 class="text-2xl font-bold text-gold-400 mb-4">Ready to Get Started?</h3>
+              <p class="text-gold-200 mb-6">
+                Let's discuss your project and create something amazing together.
+              </p>
+              <Button client:load className="bg-gradient-to-r from-gold-400 to-gold-600 text-black-950 hover:from-gold-500 hover:to-gold-700 w-full py-4 text-lg font-semibold">
+                Start Your Project
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding bg-black-800">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            What Our <span class="gradient-text">Clients Say</span>
+          </h2>
+          <p class="text-xl text-gold-200">
+            Don't just take our word for it
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {testimonials.map((testimonial) => (
+            <Card client:load className="bg-black-900/50 border-gold-600/20">
+              <CardContent className="p-6">
+                <div class="flex mb-4">
+                  {Array.from({ length: testimonial.rating }, (_, i) => (
+                    <span key={i} class="text-gold-400 text-lg">★</span>
+                  ))}
+                </div>
+                <blockquote class="text-gold-200 mb-4 italic">
+                  "{testimonial.text}"
+                </blockquote>
+                <div class="border-t border-gold-600/20 pt-4">
+                  <p class="font-semibold text-gold-400">{testimonial.name}</p>
+                  <p class="text-sm text-gold-300">{testimonial.company}</p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-gold-400 to-gold-600">
+      <div class="container-max text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-black-950 mb-4">
+          Ready to Transform Your Online Presence?
+        </h2>
+        <p class="text-xl text-black-800 mb-8 max-w-2xl mx-auto">
+          Let's create a website that not only looks amazing but drives real results for your business.
+        </p>
+        <Button client:load className="bg-black-950 text-gold-400 hover:bg-black-800 px-8 py-4 text-lg font-semibold">
+          Get Your Free Consultation
+        </Button>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

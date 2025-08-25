@@ -1,0 +1,384 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+
+const services = [
+  {
+    id: "web-design",
+    title: "Web Design",
+    subtitle: "Beautiful, User-Centered Design",
+    description: "We create stunning, intuitive designs that capture your brand's essence and provide exceptional user experiences across all devices.",
+    icon: "🎨",
+    features: [
+      "Custom UI/UX Design",
+      "Responsive Design",
+      "Brand Identity Development",
+      "Wireframing & Prototyping",
+      "User Experience Optimization",
+      "Visual Design Systems"
+    ],
+    process: [
+      { step: "Discovery", desc: "Understanding your brand and goals" },
+      { step: "Research", desc: "Analyzing your audience and competitors" },
+      { step: "Design", desc: "Creating mockups and prototypes" },
+      { step: "Feedback", desc: "Refining based on your input" },
+      { step: "Delivery", desc: "Final design assets and guidelines" }
+    ],
+    startingPrice: "$2,500",
+    timeline: "2-4 weeks"
+  },
+  {
+    id: "web-development",
+    title: "Web Development",
+    subtitle: "Fast, Secure, Scalable Solutions",
+    description: "We build high-performance websites using cutting-edge technologies, ensuring your site loads quickly and works flawlessly.",
+    icon: "💻",
+    features: [
+      "Custom Web Development",
+      "E-commerce Solutions",
+      "Content Management Systems",
+      "API Integration",
+      "Database Design",
+      "Performance Optimization"
+    ],
+    process: [
+      { step: "Planning", desc: "Technical requirements and architecture" },
+      { step: "Development", desc: "Building with modern technologies" },
+      { step: "Testing", desc: "Comprehensive quality assurance" },
+      { step: "Optimization", desc: "Performance and security tuning" },
+      { step: "Launch", desc: "Deployment and go-live support" }
+    ],
+    startingPrice: "$3,500",
+    timeline: "4-8 weeks"
+  },
+  {
+    id: "seo",
+    title: "SEO Optimization",
+    subtitle: "Drive Organic Traffic & Growth",
+    description: "Improve your search engine rankings and attract more qualified visitors with our comprehensive SEO strategies.",
+    icon: "📈",
+    features: [
+      "Technical SEO Audit",
+      "Keyword Research & Strategy",
+      "On-Page Optimization",
+      "Content Strategy",
+      "Local SEO",
+      "Performance Monitoring"
+    ],
+    process: [
+      { step: "Audit", desc: "Comprehensive SEO analysis" },
+      { step: "Strategy", desc: "Custom SEO roadmap" },
+      { step: "Implementation", desc: "On-page and technical optimizations" },
+      { step: "Content", desc: "SEO-optimized content creation" },
+      { step: "Monitor", desc: "Ongoing tracking and reporting" }
+    ],
+    startingPrice: "$1,500",
+    timeline: "Ongoing"
+  },
+  {
+    id: "ecommerce",
+    title: "E-commerce Development",
+    subtitle: "Online Stores That Convert",
+    description: "Complete e-commerce solutions that provide seamless shopping experiences and drive sales for your business.",
+    icon: "🛒",
+    features: [
+      "Custom E-commerce Design",
+      "Shopping Cart Development",
+      "Payment Gateway Integration",
+      "Inventory Management",
+      "Order Processing Systems",
+      "Mobile Commerce Optimization"
+    ],
+    process: [
+      { step: "Requirements", desc: "Understanding your business needs" },
+      { step: "Platform", desc: "Selecting the right e-commerce solution" },
+      { step: "Design", desc: "Creating conversion-focused designs" },
+      { step: "Development", desc: "Building secure, scalable systems" },
+      { step: "Integration", desc: "Payment, shipping, and third-party tools" }
+    ],
+    startingPrice: "$5,000",
+    timeline: "6-12 weeks"
+  }
+];
+
+const packages = [
+  {
+    name: "Starter",
+    price: "$2,999",
+    description: "Perfect for small businesses and startups",
+    features: [
+      "5-page responsive website",
+      "Custom design",
+      "Mobile optimization",
+      "Basic SEO setup",
+      "Contact form",
+      "Social media integration",
+      "1 month support"
+    ],
+    popular: false
+  },
+  {
+    name: "Professional",
+    price: "$4,999",
+    description: "Ideal for growing businesses",
+    features: [
+      "10-page responsive website",
+      "Custom design & branding",
+      "Advanced SEO optimization",
+      "Blog/News section",
+      "Google Analytics setup",
+      "Email marketing integration",
+      "3 months support",
+      "Performance optimization"
+    ],
+    popular: true
+  },
+  {
+    name: "Enterprise",
+    price: "$9,999",
+    description: "Complete solution for established businesses",
+    features: [
+      "Unlimited pages",
+      "Custom web application",
+      "E-commerce functionality",
+      "Advanced CMS",
+      "Third-party integrations",
+      "Custom features",
+      "6 months support",
+      "Ongoing maintenance",
+      "Priority support"
+    ],
+    popular: false
+  }
+];
+
+const faqs = [
+  {
+    question: "How long does it take to build a website?",
+    answer: "Project timelines vary based on complexity. A simple brochure website typically takes 2-4 weeks, while complex e-commerce sites may take 8-12 weeks. We'll provide a detailed timeline during our initial consultation."
+  },
+  {
+    question: "Do you provide ongoing maintenance and support?",
+    answer: "Yes! We offer various support packages including regular updates, security monitoring, backup services, and technical support. We believe in long-term partnerships with our clients."
+  },
+  {
+    question: "Can you help improve my existing website's SEO?",
+    answer: "Absolutely. We offer comprehensive SEO audits and optimization services for existing websites. We'll identify areas for improvement and implement strategies to boost your search rankings."
+  },
+  {
+    question: "What's included in your e-commerce solutions?",
+    answer: "Our e-commerce solutions include custom design, product catalog management, secure payment processing, inventory tracking, order management, and mobile optimization. We can integrate with popular platforms or build custom solutions."
+  }
+];
+---
+
+<Layout 
+  title="Our Services - Hawkeye Web Design"
+  description="Professional web design, development, and SEO services. Custom solutions for businesses of all sizes. Get a free consultation today."
+>
+  <Header />
+  
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 via-black-900 to-black-950">
+      <div class="container-max">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-fade-in">
+            Our <span class="gradient-text">Services</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gold-200 mb-8 leading-relaxed animate-slide-in-left">
+            Comprehensive web solutions designed to grow your business and 
+            establish a powerful online presence that converts visitors into customers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Detail Section -->
+    <section class="section-padding bg-black-900">
+      <div class="container-max">
+        <div class="space-y-24">
+          {services.map((service, index) => (
+            <div id={service.id} class={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
+              <div class={index % 2 === 1 ? 'lg:col-start-2' : ''}>
+                <div class="text-6xl mb-6">{service.icon}</div>
+                <h2 class="text-4xl font-bold mb-4">
+                  <span class="gradient-text">{service.title}</span>
+                </h2>
+                <h3 class="text-xl text-gold-300 mb-6">{service.subtitle}</h3>
+                <p class="text-gold-200 text-lg mb-8 leading-relaxed">
+                  {service.description}
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 mb-8">
+                  <div>
+                    <div class="text-sm text-gold-400 font-semibold">Starting at</div>
+                    <div class="text-2xl font-bold text-gold-300">{service.startingPrice}</div>
+                  </div>
+                  <div>
+                    <div class="text-sm text-gold-400 font-semibold">Timeline</div>
+                    <div class="text-2xl font-bold text-gold-300">{service.timeline}</div>
+                  </div>
+                </div>
+                
+                <Button client:load className="bg-gradient-to-r from-gold-400 to-gold-600 text-black-950 hover:from-gold-500 hover:to-gold-700 px-8 py-3 text-lg font-semibold">
+                  Get Started
+                </Button>
+              </div>
+              
+              <div class={index % 2 === 1 ? 'lg:col-start-1' : ''}>
+                <div class="space-y-8">
+                  <!-- Features -->
+                  <Card client:load className="bg-black-800/50 border-gold-600/20">
+                    <CardHeader>
+                      <CardTitle className="text-gold-400">What's Included</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {service.features.map((feature) => (
+                          <div class="flex items-center text-gold-200 text-sm">
+                            <span class="w-2 h-2 bg-gold-400 rounded-full mr-3 flex-shrink-0"></span>
+                            {feature}
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <!-- Process -->
+                  <Card client:load className="bg-black-800/50 border-gold-600/20">
+                    <CardHeader>
+                      <CardTitle className="text-gold-400">Our Process</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div class="space-y-4">
+                        {service.process.map((step, stepIndex) => (
+                          <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-gold-400 text-black-950 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
+                              {stepIndex + 1}
+                            </div>
+                            <div>
+                              <div class="text-gold-300 font-semibold">{step.step}</div>
+                              <div class="text-gold-200 text-sm">{step.desc}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 to-black-900">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Service <span class="gradient-text">Packages</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            Choose the perfect package for your business needs
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {packages.map((pkg) => (
+            <Card client:load className={`relative ${pkg.popular ? 'border-gold-400 bg-gradient-to-b from-gold-400/5 to-transparent' : 'bg-black-800/50 border-gold-600/20'} hover:border-gold-400/40 transition-all duration-300`}>
+              {pkg.popular && (
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <span class="bg-gold-400 text-black-950 px-4 py-2 rounded-full text-sm font-semibold">
+                    Most Popular
+                  </span>
+                </div>
+              )}
+              
+              <CardHeader className="text-center pt-8">
+                <CardTitle className="text-gold-400 text-2xl mb-2">{pkg.name}</CardTitle>
+                <div class="text-4xl font-bold text-gold-300 mb-2">{pkg.price}</div>
+                <CardDescription className="text-gold-200">
+                  {pkg.description}
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent>
+                <ul class="space-y-3 mb-8">
+                  {pkg.features.map((feature) => (
+                    <li class="flex items-center text-gold-200 text-sm">
+                      <span class="w-2 h-2 bg-gold-400 rounded-full mr-3 flex-shrink-0"></span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                
+                <Button client:load className={`w-full py-3 text-lg font-semibold ${
+                  pkg.popular 
+                    ? 'bg-gradient-to-r from-gold-400 to-gold-600 text-black-950 hover:from-gold-500 hover:to-gold-700'
+                    : 'border border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-black-950'
+                }`} variant={pkg.popular ? 'default' : 'outline'}>
+                  Choose {pkg.name}
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding bg-black-800">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Frequently Asked <span class="gradient-text">Questions</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            Get answers to common questions about our services
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-6">
+          {faqs.map((faq) => (
+            <Card client:load className="bg-black-900/50 border-gold-600/20 hover:border-gold-400/40 transition-all duration-300">
+              <CardHeader>
+                <CardTitle className="text-gold-400 text-xl">{faq.question}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-gold-200 leading-relaxed">{faq.answer}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-gold-400 to-gold-600">
+      <div class="container-max text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-black-950 mb-4">
+          Ready to Get Started?
+        </h2>
+        <p class="text-xl text-black-800 mb-8 max-w-2xl mx-auto">
+          Let's discuss your project and create a custom solution that meets your specific needs and budget.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button client:load className="bg-black-950 text-gold-400 hover:bg-black-800 px-8 py-4 text-lg font-semibold">
+            Get Free Consultation
+          </Button>
+          <Button client:load className="border-2 border-black-950 text-black-950 hover:bg-black-950 hover:text-gold-400 px-8 py-4 text-lg font-semibold" variant="outline">
+            View Portfolio
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

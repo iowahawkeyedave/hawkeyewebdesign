@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+
+const portfolioItems = [
+  {
+    id: 1,
+    title: "TechStart Solutions",
+    category: "SaaS Platform",
+    description: "Complete rebranding and web application design for a growing SaaS company, focusing on user experience and conversion optimization.",
+    image: "/api/placeholder/600/400",
+    tags: ["Web Design", "SaaS", "UI/UX"],
+    results: {
+      conversion: "+250% conversion rate",
+      traffic: "+180% organic traffic",
+      engagement: "+300% user engagement"
+    },
+    testimonial: {
+      text: "Hawkeye transformed our online presence completely. The new design not only looks amazing but has significantly improved our conversion rates.",
+      author: "Sarah Johnson, CEO"
+    }
+  },
+  {
+    id: 2,
+    title: "Artisan Bakery Co.",
+    category: "E-commerce",
+    description: "Custom e-commerce website with online ordering system, inventory management, and local delivery integration.",
+    image: "/api/placeholder/600/400",
+    tags: ["E-commerce", "Food & Beverage", "Mobile"],
+    results: {
+      sales: "+400% online sales",
+      orders: "+200% order volume",
+      retention: "+150% customer retention"
+    },
+    testimonial: {
+      text: "Our online sales have quadrupled since the new website launch. The ordering system is intuitive and our customers love it.",
+      author: "Michael Chen, Owner"
+    }
+  },
+  {
+    id: 3,
+    title: "GreenTech Consulting",
+    category: "Corporate Website",
+    description: "Professional website redesign for an environmental consulting firm, emphasizing credibility and expertise.",
+    image: "/api/placeholder/600/400",
+    tags: ["Corporate", "Consulting", "Sustainability"],
+    results: {
+      leads: "+320% qualified leads",
+      time: "+60% time on site",
+      bounce: "-45% bounce rate"
+    },
+    testimonial: {
+      text: "The new website perfectly represents our brand and has dramatically increased our lead generation.",
+      author: "Emily Rodriguez, Marketing Director"
+    }
+  },
+  {
+    id: 4,
+    title: "FitLife Wellness Center",
+    category: "Health & Fitness",
+    description: "Complete digital transformation including website redesign, online booking system, and membership management.",
+    image: "/api/placeholder/600/400",
+    tags: ["Health & Fitness", "Booking System", "Membership"],
+    results: {
+      bookings: "+280% online bookings",
+      members: "+190% new memberships",
+      revenue: "+220% online revenue"
+    },
+    testimonial: {
+      text: "The online booking system has streamlined our operations and the website brings in new members every day.",
+      author: "David Park, Owner"
+    }
+  },
+  {
+    id: 5,
+    title: "Legal Partners LLC",
+    category: "Professional Services",
+    description: "Sophisticated website design for a law firm, focusing on trust, professionalism, and client acquisition.",
+    image: "/api/placeholder/600/400",
+    tags: ["Legal", "Professional Services", "Lead Generation"],
+    results: {
+      inquiries: "+350% client inquiries",
+      rankings: "Top 3 local search",
+      credibility: "+200% brand trust"
+    },
+    testimonial: {
+      text: "Our new website has established us as the premier law firm in our area. Client inquiries have increased dramatically.",
+      author: "Jennifer Walsh, Partner"
+    }
+  },
+  {
+    id: 6,
+    title: "Innovate Tech Hub",
+    category: "Technology",
+    description: "Modern, cutting-edge website for a technology incubator, showcasing innovation and attracting startups.",
+    image: "/api/placeholder/600/400",
+    tags: ["Technology", "Innovation", "Startups"],
+    results: {
+      applications: "+400% startup applications",
+      partnerships: "+150% partner inquiries",
+      visibility: "+300% media mentions"
+    },
+    testimonial: {
+      text: "The website perfectly captures our innovative spirit and has significantly increased startup applications.",
+      author: "Alex Thompson, Director"
+    }
+  }
+];
+
+const categories = ["All", "E-commerce", "SaaS Platform", "Corporate Website", "Health & Fitness", "Professional Services", "Technology"];
+
+const stats = [
+  { number: "100+", label: "Projects Completed" },
+  { number: "98%", label: "Client Satisfaction" },
+  { number: "250%", label: "Average ROI Increase" },
+  { number: "5+", label: "Years Experience" }
+];
+---
+
+<Layout 
+  title="Portfolio - Hawkeye Web Design"
+  description="Explore our portfolio of successful web design and development projects. See how we've helped businesses grow their online presence."
+>
+  <Header />
+  
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 via-black-900 to-black-950">
+      <div class="container-max">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-fade-in">
+            Our <span class="gradient-text">Portfolio</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gold-200 mb-8 leading-relaxed animate-slide-in-left">
+            Discover the success stories of businesses we've helped transform 
+            their online presence and achieve remarkable growth.
+          </p>
+          
+          <!-- Stats -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
+            {stats.map((stat, index) => (
+              <div class="text-center animate-fade-in" style={`animation-delay: ${index * 0.1}s`}>
+                <div class="text-3xl md:text-4xl font-bold text-gold-400 mb-2">{stat.number}</div>
+                <div class="text-gold-200 text-sm">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="section-padding bg-black-900">
+      <div class="container-max">
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map((category) => (
+            <button class="px-6 py-2 rounded-full border border-gold-600/30 text-gold-300 hover:border-gold-400 hover:text-gold-400 hover:bg-gold-400/10 transition-all duration-200 portfolio-filter" data-category={category.toLowerCase()}>
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+          {portfolioItems.map((item) => (
+            <Card client:load className="bg-black-800/50 border-gold-600/20 hover:border-gold-400/40 transition-all duration-300 group overflow-hidden portfolio-item" data-category={item.category.toLowerCase()}>
+              <div class="relative overflow-hidden">
+                <div class="w-full h-64 bg-gradient-to-br from-gold-400/20 to-gold-600/20 flex items-center justify-center">
+                  <div class="text-gold-400 text-4xl">🖥️</div>
+                </div>
+                <div class="absolute inset-0 bg-black-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <Button client:load className="bg-gold-400 text-black-950 hover:bg-gold-500">
+                    View Project
+                  </Button>
+                </div>
+              </div>
+              
+              <CardHeader>
+                <div class="flex justify-between items-start mb-2">
+                  <CardTitle className="text-gold-400 text-xl">{item.title}</CardTitle>
+                  <span class="text-xs text-gold-500 bg-gold-500/10 px-2 py-1 rounded-full">
+                    {item.category}
+                  </span>
+                </div>
+                <CardDescription className="text-gold-200">
+                  {item.description}
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent>
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                  {item.tags.map((tag) => (
+                    <span class="text-xs text-gold-300 bg-gold-600/10 px-2 py-1 rounded border border-gold-600/20">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                
+                <!-- Results -->
+                <div class="space-y-2 mb-4">
+                  <div class="text-sm font-semibold text-gold-400">Key Results:</div>
+                  {Object.values(item.results).map((result) => (
+                    <div class="text-xs text-gold-200 flex items-center">
+                      <span class="w-1.5 h-1.5 bg-gold-400 rounded-full mr-2"></span>
+                      {result}
+                    </div>
+                  ))}
+                </div>
+                
+                <!-- Testimonial -->
+                <blockquote class="text-xs text-gold-300 italic border-l-2 border-gold-600/30 pl-3 mt-4">
+                  "{item.testimonial.text}"
+                  <footer class="text-gold-400 mt-1 not-italic">
+                    — {item.testimonial.author}
+                  </footer>
+                </blockquote>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section-padding bg-gradient-to-br from-black-950 to-black-900">
+      <div class="container-max">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Our <span class="gradient-text">Process</span>
+          </h2>
+          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
+            How we turn your vision into reality
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {[
+            {
+              step: "01",
+              title: "Discovery",
+              description: "We start by understanding your business, goals, and target audience through detailed consultation."
+            },
+            {
+              step: "02", 
+              title: "Strategy",
+              description: "Based on our findings, we develop a comprehensive strategy and project roadmap."
+            },
+            {
+              step: "03",
+              title: "Design & Development", 
+              description: "Our team creates stunning designs and develops robust, scalable solutions."
+            },
+            {
+              step: "04",
+              title: "Launch & Support",
+              description: "We launch your project and provide ongoing support to ensure continued success."
+            }
+          ].map((item) => (
+            <Card client:load className="bg-black-800/50 border-gold-600/20 text-center hover:border-gold-400/40 transition-all duration-300">
+              <CardHeader>
+                <div class="w-16 h-16 bg-gradient-to-r from-gold-400 to-gold-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span class="text-black-950 font-bold text-xl">{item.step}</span>
+                </div>
+                <CardTitle className="text-gold-400 text-xl">{item.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-gold-200">
+                  {item.description}
+                </CardDescription>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-gold-400 to-gold-600">
+      <div class="container-max text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-black-950 mb-4">
+          Ready to Join Our Success Stories?
+        </h2>
+        <p class="text-xl text-black-800 mb-8 max-w-2xl mx-auto">
+          Let's create something amazing together. Start your journey to digital success today.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button client:load className="bg-black-950 text-gold-400 hover:bg-black-800 px-8 py-4 text-lg font-semibold">
+            Start Your Project
+          </Button>
+          <Button client:load className="border-2 border-black-950 text-black-950 hover:bg-black-950 hover:text-gold-400 px-8 py-4 text-lg font-semibold" variant="outline">
+            Get Free Consultation
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  
+  <script>
+    // Portfolio filtering functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterButtons = document.querySelectorAll('.portfolio-filter');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const category = this.getAttribute('data-category');
+          
+          // Update active button
+          filterButtons.forEach(btn => btn.classList.remove('border-gold-400', 'text-gold-400', 'bg-gold-400/10'));
+          this.classList.add('border-gold-400', 'text-gold-400', 'bg-gold-400/10');
+          
+          // Filter items
+          portfolioItems.forEach(item => {
+            const itemCategory = item.getAttribute('data-category');
+            if (category === 'all' || itemCategory === category) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+      
+      // Set initial active state
+      filterButtons[0].classList.add('border-gold-400', 'text-gold-400', 'bg-gold-400/10');
+    });
+  </script>
+</Layout>
