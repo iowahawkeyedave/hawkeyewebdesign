@@ -4,35 +4,28 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 45 100% 85%;
-
-    --card: 240 10% 3.9%;
-    --card-foreground: 45 100% 85%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 45 100% 85%;
-
-    --primary: 45 93% 47%;
-    --primary-foreground: 240 10% 3.9%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 45 100% 85%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 45 100% 85%;
-
+    --background: 0 0% 7%;
+    --foreground: 43 65% 90%;
+    --card: 0 0% 11%;
+    --card-foreground: 43 65% 90%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 43 65% 90%;
+    --primary: 42 86% 58%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 43 45% 84%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 42 18% 66%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 43 65% 90%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 45 100% 85%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 45 93% 47%;
-
+    --destructive-foreground: 43 65% 90%;
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 42 86% 58%;
     --radius: 0.5rem;
+    --heading-font: "Cormorant Garamond", "Times New Roman", serif;
+    --body-font: "Manrope", "Trebuchet MS", sans-serif;
   }
 
   * {
@@ -42,51 +35,48 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--body-font);
+    background-image:
+      radial-gradient(circle at 18% 14%, rgba(251, 191, 36, 0.12), transparent 30%),
+      radial-gradient(circle at 86% 2%, rgba(251, 191, 36, 0.08), transparent 26%),
+      linear-gradient(180deg, #0f0f10 0%, #141414 40%, #0a0a0b 100%);
+    background-attachment: fixed;
   }
 
-  /* Smooth scrolling */
+  h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    letter-spacing: 0.01em;
+  }
+
+  p, li, a, input, textarea, select, button {
+    font-family: var(--body-font);
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
+    background: #111111;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary));
-    border-radius: 4px;
+    background: linear-gradient(180deg, #fbbf24, #d97706);
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.8);
+    background: linear-gradient(180deg, #fcd34d, #f59e0b);
   }
 }
 
 @layer components {
   .gradient-text {
-    @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
-  }
-
-  .gradient-border {
-    @apply relative;
-  }
-
-  .gradient-border::before {
-    @apply absolute inset-0 rounded-lg p-[1px] bg-gradient-to-r from-gold-400 to-gold-600;
-    content: '';
-    background: linear-gradient(45deg, #f59e0b, #d97706, #f59e0b);
-    border-radius: inherit;
-    padding: 1px;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: exclude;
-    mask-composite: subtract;
+    @apply bg-gradient-to-r from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-transparent;
   }
 
   .section-padding {
@@ -95,5 +85,54 @@
 
   .container-max {
     @apply max-w-7xl mx-auto;
+  }
+
+  .site-grid-overlay {
+    background-image:
+      linear-gradient(rgba(217, 119, 6, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(217, 119, 6, 0.09) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .luxury-panel {
+    @apply rounded-2xl border border-gold-600/20 bg-black-900/55 backdrop-blur-md shadow-2xl shadow-black-950/40;
+  }
+
+  .gold-ring {
+    box-shadow:
+      0 0 0 1px rgba(251, 191, 36, 0.26),
+      0 22px 48px rgba(0, 0, 0, 0.42);
+  }
+
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    @apply absolute inset-0 rounded-2xl p-[1px];
+    content: "";
+    background: linear-gradient(140deg, rgba(251, 191, 36, 0.58), rgba(217, 119, 6, 0.05) 40%, rgba(251, 191, 36, 0.45));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .gold-dot-list > li {
+    @apply flex items-center text-gold-200 text-sm;
+  }
+
+  .gold-dot-list > li::before {
+    content: "";
+    @apply inline-block w-2 h-2 bg-gold-400 rounded-full mr-3;
+  }
+
+  .hero-title {
+    text-wrap: balance;
+    line-height: 0.95;
+  }
+
+  .soft-separator {
+    border-top: 1px solid rgba(251, 191, 36, 0.2);
+    border-bottom: 1px solid rgba(251, 191, 36, 0.08);
   }
 }

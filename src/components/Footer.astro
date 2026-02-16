@@ -23,30 +23,29 @@ const socialLinks = [
 ];
 ---
 
-<footer class="bg-black-900 border-t border-gold-600/20">
+<footer class="bg-black-950/80 border-t border-gold-600/20 backdrop-blur-sm">
   <div class="container-max section-padding">
     <!-- Main Footer Content -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
       <!-- Company Info -->
       <div class="lg:col-span-2">
-        <a href="/" class="flex items-center space-x-2 mb-4 group">
-          <div class="w-10 h-10 bg-gradient-to-r from-gold-400 to-gold-600 rounded-lg flex items-center justify-center">
+        <a href="/" class="flex items-center space-x-3 mb-4 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-gold-200 via-gold-400 to-gold-700 rounded-xl flex items-center justify-center">
             <span class="text-black-950 font-bold text-lg">H</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-gold-400 font-bold text-xl leading-none">Hawkeye</span>
-            <span class="text-gold-600 text-sm leading-none">Web Design</span>
+            <span class="text-gold-300 font-semibold text-xl leading-none tracking-wide">Hawkeye Web Design</span>
+            <span class="text-gold-600 text-[11px] uppercase tracking-[0.18em] leading-none">Studio</span>
           </div>
         </a>
         <p class="text-gold-200 text-sm mb-4 max-w-md">
-          Creating stunning, high-performance websites that drive results for your business. 
-          From concept to launch, we're your trusted partner in digital success.
+          Dark, elegant, conversion-focused websites built for service businesses that want more qualified leads and stronger brand authority.
         </p>
         <div class="flex space-x-4">
           {socialLinks.map((social) => (
             <a 
               href={social.href}
-              class="w-10 h-10 bg-gold-600/10 rounded-lg flex items-center justify-center text-gold-400 hover:bg-gold-600/20 hover:text-gold-300 transition-all duration-200"
+              class="w-10 h-10 bg-gold-600/10 rounded-xl flex items-center justify-center text-gold-400 hover:bg-gold-500/20 hover:text-gold-200 transition-all duration-200"
               aria-label={social.name}
             >
               {social.icon === 'linkedin' && (
@@ -76,13 +75,13 @@ const socialLinks = [
 
       <!-- Quick Links -->
       <div>
-        <h3 class="text-gold-400 font-semibold text-sm uppercase tracking-wide mb-4">Quick Links</h3>
+        <h3 class="text-gold-400 font-semibold text-sm uppercase tracking-[0.15em] mb-4">Quick Links</h3>
         <ul class="space-y-3">
           {quickLinks.map((link) => (
             <li>
               <a 
                 href={link.href}
-                class="text-gold-200 hover:text-gold-400 text-sm transition-colors duration-200"
+                class="text-gold-200 hover:text-gold-300 text-sm transition-colors duration-200"
               >
                 {link.name}
               </a>
@@ -93,13 +92,13 @@ const socialLinks = [
 
       <!-- Services -->
       <div>
-        <h3 class="text-gold-400 font-semibold text-sm uppercase tracking-wide mb-4">Services</h3>
+        <h3 class="text-gold-400 font-semibold text-sm uppercase tracking-[0.15em] mb-4">Services</h3>
         <ul class="space-y-3">
           {services.map((service) => (
             <li>
               <a 
                 href={service.href}
-                class="text-gold-200 hover:text-gold-400 text-sm transition-colors duration-200"
+                class="text-gold-200 hover:text-gold-300 text-sm transition-colors duration-200"
               >
                 {service.name}
               </a>
@@ -116,10 +115,10 @@ const socialLinks = [
           © {currentYear} Hawkeye Web Design. All rights reserved.
         </p>
         <div class="flex space-x-6 mt-4 md:mt-0">
-          <a href="/privacy" class="text-gold-300 hover:text-gold-400 text-sm transition-colors duration-200">
+          <a href="/privacy" class="text-gold-300 hover:text-gold-200 text-sm transition-colors duration-200">
             Privacy Policy
           </a>
-          <a href="/terms" class="text-gold-300 hover:text-gold-400 text-sm transition-colors duration-200">
+          <a href="/terms" class="text-gold-300 hover:text-gold-200 text-sm transition-colors duration-200">
             Terms of Service
           </a>
         </div>
