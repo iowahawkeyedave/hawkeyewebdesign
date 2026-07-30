@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-30T06:55:58Z",
+  "title": "Design System: Hawkeye Web Design",
+  "extensions": {
+    "colorMeta": {
+      "workshop-black": {
+        "role": "neutral",
+        "displayName": "Workshop Black",
+        "canonical": "#121311",
+        "tonalRamp": ["#121311", "#22241F", "#34372F", "#4C5045", "#6A6F61", "#929787", "#C2C6B9", "#F1F3EC"]
+      },
+      "graphite-surface": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#1B1D19",
+        "tonalRamp": ["#11120F", "#1B1D19", "#30332C", "#494D43", "#686D60", "#909689", "#C0C5B9", "#F0F2ED"]
+      },
+      "raised-graphite": {
+        "role": "neutral",
+        "displayName": "Raised Graphite",
+        "canonical": "#25271F",
+        "tonalRamp": ["#14150F", "#25271F", "#393C30", "#515545", "#707566", "#989D8F", "#C6CABF", "#F2F4EF"]
+      },
+      "workshop-brass": {
+        "role": "primary",
+        "displayName": "Workshop Brass",
+        "canonical": "#E2B437",
+        "tonalRamp": ["#2F2305", "#55400A", "#7D5F10", "#A78118", "#CFA528", "#E2B437", "#F1D579", "#FBF0C5"]
+      },
+      "brass-hover": {
+        "role": "primary",
+        "displayName": "Brass Hover",
+        "canonical": "#F1C64F",
+        "tonalRamp": ["#302405", "#57420A", "#806213", "#A9841D", "#D0A82F", "#F1C64F", "#F6DB86", "#FCF2CE"]
+      },
+      "warm-cream": {
+        "role": "neutral",
+        "displayName": "Warm Cream",
+        "canonical": "#F3EEDC",
+        "tonalRamp": ["#262217", "#494334", "#6B6453", "#8E8774", "#B2AA97", "#D3CCB9", "#E7E1D0", "#F3EEDC"]
+      },
+      "fieldstone": {
+        "role": "neutral",
+        "displayName": "Fieldstone",
+        "canonical": "#B8B19C",
+        "tonalRamp": ["#242116", "#464236", "#676253", "#898372", "#AAA490", "#C5C0AF", "#DDD9CD", "#F3F1EB"]
+      },
+      "brass-line": {
+        "role": "neutral",
+        "displayName": "Brass Line",
+        "canonical": "#8E7737",
+        "tonalRamp": ["#241B05", "#42320B", "#5A4B25", "#6F5D2D", "#8E7737", "#B29C58", "#D8C995", "#F6F1E3"]
+      },
+      "status-error": {
+        "role": "tertiary",
+        "displayName": "Status Error",
+        "canonical": "#F07A73",
+        "tonalRamp": ["#32100E", "#5C211D", "#84332E", "#AC4943", "#D36059", "#F07A73", "#F6AAA5", "#FCD9D6"]
+      },
+      "status-success": {
+        "role": "tertiary",
+        "displayName": "Status Success",
+        "canonical": "#77C88A",
+        "tonalRamp": ["#102B17", "#1D4D2A", "#2D703E", "#429454", "#5BB76E", "#77C88A", "#A8DEB4", "#D9F3DF"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Workshop Display",
+        "purpose": "Hero statements and one dominant statement per page."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Major content transitions and offer framing."
+      },
+      "title": {
+        "displayName": "Offer Title",
+        "purpose": "Package names, process steps, and grouped content."
+      },
+      "body": {
+        "displayName": "Hyperlegible Body",
+        "purpose": "Plain-language content for nontechnical business owners."
+      },
+      "label": {
+        "displayName": "Utility Label",
+        "purpose": "Buttons, navigation, price details, and metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "state-lift",
+        "value": "0 8px 20px rgba(8, 9, 7, 0.24)",
+        "purpose": "Optional hover or open-navigation response only; never persistent card decoration."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Short state changes and mobile navigation."
+      },
+      {
+        "name": "state-fast",
+        "value": "160ms",
+        "purpose": "Color, border, and opacity feedback."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single strongest action in a region.",
+      "html": "<a class=\"ds-btn-primary\" href=\"mailto:david@hawkeyewebdesign.dev\">Email us about your project</a>",
+      "css": ".ds-btn-primary { min-height: 44px; display: inline-flex; align-items: center; padding: 14px 20px; border: 1px solid #E2B437; border-radius: 4px; background: #E2B437; color: #121311; text-decoration: none; font: 700 14px/1.2 'Atkinson Hyperlegible Next', Verdana, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.25, 1, 0.5, 1), border-color 160ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-primary:hover { background: #F1C64F; border-color: #F1C64F; } .ds-btn-primary:focus-visible { outline: 3px solid #F3EEDC; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quieter alternative action without competing with the primary.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"/services\">View services</a>",
+      "css": ".ds-btn-secondary { min-height: 44px; display: inline-flex; align-items: center; padding: 13px 19px; border: 1px solid #8E7737; border-radius: 4px; background: #121311; color: #F3EEDC; text-decoration: none; font: 700 14px/1.2 'Atkinson Hyperlegible Next', Verdana, sans-serif; cursor: pointer; transition: border-color 160ms cubic-bezier(0.25, 1, 0.5, 1), color 160ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-secondary:hover { border-color: #E2B437; color: #E2B437; } .ds-btn-secondary:focus-visible { outline: 3px solid #E2B437; outline-offset: 3px; }"
+    },
+    {
+      "name": "Contact Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A clearly labeled, high-contrast project inquiry field.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-email\">Email address</label><input class=\"ds-field\" id=\"ds-email\" type=\"email\" placeholder=\"you@business.com\">",
+      "css": ".ds-field-label { display: block; margin-bottom: 8px; color: #F3EEDC; font: 700 14px/1.2 'Atkinson Hyperlegible Next', Verdana, sans-serif; } .ds-field { width: 100%; min-height: 48px; padding: 14px 16px; border: 1px solid #797361; border-radius: 4px; background: #1B1D19; color: #F3EEDC; font: 400 16px/1.5 'Atkinson Hyperlegible Next', Verdana, sans-serif; } .ds-field::placeholder { color: #B8B19C; } .ds-field:focus-visible { border-color: #E2B437; outline: 3px solid #E2B437; outline-offset: 2px; }"
+    },
+    {
+      "name": "Package Panel",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "A structured price-and-fit region with visible ownership and scope.",
+      "html": "<article class=\"ds-package\"><p class=\"ds-package-fit\">For a clear first presence</p><h3>Starter</h3><p class=\"ds-package-price\">$250 setup</p><p>One focused page, one revision round, and full ownership of the completed files.</p></article>",
+      "css": ".ds-package { padding: 24px; border: 1px solid #8E7737; border-radius: 8px; background: #1B1D19; color: #F3EEDC; font: 400 16px/1.65 'Atkinson Hyperlegible Next', Verdana, sans-serif; } .ds-package h3 { margin: 8px 0; font: 700 30px/1 'Barlow Semi Condensed', Arial Narrow, sans-serif; } .ds-package-fit { margin: 0; color: #B8B19C; font-size: 14px; } .ds-package-price { margin: 8px 0 16px; color: #E2B437; font-weight: 700; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "A compact wordmark-led navigation with one email action.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-wordmark\" href=\"/\" aria-current=\"page\">Hawkeye Web Design</a><a class=\"ds-nav-link\" href=\"/services\">Services</a><a class=\"ds-nav-link\" href=\"/contact\">Contact</a><a class=\"ds-nav-cta\" href=\"mailto:david@hawkeyewebdesign.dev\">Email David</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; padding: 16px 0; background: #121311; color: #F3EEDC; } .ds-wordmark { margin-right: auto; color: #F3EEDC; text-decoration: none; font: 700 22px/1 'Barlow Semi Condensed', Arial Narrow, sans-serif; } .ds-nav-link { color: #B8B19C; text-decoration: none; font: 700 14px/1.2 'Atkinson Hyperlegible Next', Verdana, sans-serif; } .ds-nav-link:hover { color: #F3EEDC; } .ds-nav-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 4px; background: #E2B437; color: #121311; text-decoration: none; font: 700 14px/1.2 'Atkinson Hyperlegible Next', Verdana, sans-serif; } .ds-nav a:focus-visible { outline: 3px solid #E2B437; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Local Workshop",
+    "overview": "The system combines regional craft with modern utility. It should feel like walking into a well-run Eastern Iowa workshop: tools are organized, prices are visible, the owner is present, and the work speaks plainly. Strong typographic structure and warm materials create identity without borrowing from collegiate athletics. The interface is dark because it supports the brass-and-graphite workshop scene, not because dark mode is fashionable.",
+    "keyCharacteristics": [
+      "Graphite fields with restrained brass accents and warm cream text.",
+      "Condensed, workmanlike display typography paired with highly readable body copy.",
+      "Flat, structured surfaces with thin rules instead of glows and floating glass.",
+      "Direct local-business language and obvious next steps.",
+      "Mobile layouts that recompose rather than merely shrink."
+    ],
+    "rules": [
+      { "name": "The Ten-Percent Brass Rule", "body": "Brass is an accent, not wallpaper. On a typical viewport it occupies no more than roughly ten percent of the visible surface.", "section": "colors" },
+      { "name": "The State Redundancy Rule", "body": "Gold never communicates active, error, or selected state by itself; use shape, text, iconography, or weight as a second signal.", "section": "colors" },
+      { "name": "The Plainspoken Type Rule", "body": "Hierarchy comes from scale, weight, and space. Gradient fills, gratuitous italics, and repeated uppercase tracking are forbidden.", "section": "typography" },
+      { "name": "The Bench-Top Rule", "body": "Surfaces sit firmly in the layout. If a panel appears to float like glass, the elevation is too strong.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use Workshop Black, Warm Cream, and Fieldstone for the majority of every page.",
+      "Do reserve Workshop Brass for primary actions, focus, and a few meaningful rules.",
+      "Do feature David Cornish, ten years of experience, the Eastern Iowa service area, and real working-process details.",
+      "Do use real client work only when permission, imagery, and claims are verifiable.",
+      "Do maintain WCAG 2.2 AA contrast, keyboard support, visible focus, reduced motion, and 44px touch targets.",
+      "Do use responsive images with dimensions and modern formats when photography is introduced."
+    ],
+    "donts": [
+      "Don't reproduce generic AI-generated agency templates with centered hero metrics, repeated equal card grids, glowing backgrounds, glass panels, gradient text, emoji icons, or fabricated social proof.",
+      "Don't use luxury-agency posturing that conflicts with the practical, affordable offer.",
+      "Don't use overt sports branding or any University of Iowa logo, mascot, phrase, uniform motif, or visual treatment that could imply affiliation.",
+      "Don't position AI as the product or use faceless outsourcing language.",
+      "Don't publish fake projects, testimonials, statistics, addresses, phone numbers, team members, or performance claims.",
+      "Don't use pure black, pure white, pill buttons, bounce motion, hover-only actions, or gray text on a gold background."
+    ]
+  }
+}
