@@ -1,4 +1,6 @@
 ---
+import LogoMark from "./LogoMark.astro";
+
 const currentYear = new Date().getFullYear();
 
 const primaryLinks = [
@@ -17,8 +19,11 @@ const utilityLinks = [
   <div class="site-footer__main shell">
     <div class="site-footer__intro">
       <a class="wordmark wordmark--footer" href="/" aria-label="Hawkeye Web Design home">
-        <span class="wordmark__name">Hawkeye Web Design</span>
-        <span class="wordmark__place">Eastern Iowa</span>
+        <LogoMark />
+        <span class="wordmark__copy">
+          <span class="wordmark__name">Hawkeye Web Design</span>
+          <span class="wordmark__place">Eastern Iowa</span>
+        </span>
       </a>
       <p>
         Fast, practical websites for small businesses in Cedar Rapids, Iowa City,
