@@ -1,4 +1,6 @@
 ---
+import LogoMark from "./LogoMark.astro";
+
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
@@ -14,8 +16,11 @@ const currentPath = normalizePath(Astro.url.pathname);
 <header class="site-header" data-site-header>
   <div class="site-header__inner shell">
     <a class="wordmark" href="/" aria-label="Hawkeye Web Design home">
-      <span class="wordmark__name">Hawkeye Web Design</span>
-      <span class="wordmark__place">Eastern Iowa</span>
+      <LogoMark />
+      <span class="wordmark__copy">
+        <span class="wordmark__name">Hawkeye Web Design</span>
+        <span class="wordmark__place">Eastern Iowa</span>
+      </span>
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">

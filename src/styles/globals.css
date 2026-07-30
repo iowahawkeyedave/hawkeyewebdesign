@@ -318,21 +318,49 @@ textarea:focus-visible {
 }
 
 .wordmark {
-  display: inline-grid;
-  grid-template-columns: 0.2rem auto;
-  column-gap: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--color-text);
   line-height: 1;
   text-decoration: none;
 }
 
-.wordmark::before {
-  grid-row: 1 / 3;
-  width: 0.2rem;
-  min-height: 2.5rem;
-  border-radius: 1px;
-  background: var(--color-accent);
-  content: "";
+.wordmark__copy {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.logo-mark {
+  --logo-cutout-color: var(--color-bg);
+
+  width: clamp(2.75rem, 2.5rem + 0.75vw, 3.5rem);
+  height: auto;
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--color-accent);
+}
+
+.logo-mark__outline {
+  stroke-width: 3;
+}
+
+.logo-mark__eye {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 3;
+  stroke-linejoin: miter;
+}
+
+.logo-mark__pupil,
+.logo-mark__nib {
+  fill: var(--color-accent);
+}
+
+.logo-mark__nib-line {
+  fill: none;
+  stroke: var(--logo-cutout-color);
+  stroke-width: 2;
 }
 
 .wordmark__name {
@@ -340,6 +368,7 @@ textarea:focus-visible {
   font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
   font-weight: 700;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .wordmark__place {
@@ -368,6 +397,28 @@ textarea:focus-visible {
 @media (max-width: 47.999rem) {
   .site-header[data-nav-ready] .site-nav__toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 23.999rem) {
+  .site-header__inner {
+    gap: 0.5rem;
+  }
+
+  .wordmark {
+    gap: 0.45rem;
+  }
+
+  .site-header .wordmark .logo-mark {
+    width: 2.35rem;
+  }
+
+  .wordmark__name {
+    font-size: 1rem;
+  }
+
+  .wordmark__place {
+    font-size: 0.6875rem;
   }
 }
 
@@ -461,6 +512,12 @@ textarea:focus-visible {
   margin-block-end: var(--space-lg);
 }
 
+.wordmark--footer .logo-mark {
+  --logo-cutout-color: var(--color-surface);
+
+  width: 4rem;
+}
+
 .site-footer__intro p {
   margin-block-end: var(--space-lg);
   color: var(--color-muted);
@@ -492,6 +549,7 @@ textarea:focus-visible {
   gap: var(--space-sm);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .site-footer__nav a {
