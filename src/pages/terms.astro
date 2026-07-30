@@ -1,0 +1,81 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Website Terms | Hawkeye Web Design"
+  description="General terms for using the Hawkeye Web Design website."
+>
+  <Header />
+  <main id="main-content" class="site-main">
+    <article class="section legal-page">
+      <div class="shell legal-page__content">
+        <p class="eyebrow">Terms</p>
+        <h1>Website terms</h1>
+        <p class="legal-page__updated">Last updated July 30, 2026</p>
+
+        <h2>General information</h2>
+        <p>
+          This website describes Hawkeye Web Design’s current services and starting prices. It is general information, not a binding project proposal or guarantee that every project will fit a listed package.
+        </p>
+
+        <h2>Project scope and pricing</h2>
+        <p>
+          Final scope, deliverables, timing, payment terms, revision limits, care-plan coverage, and responsibilities are defined in a written service agreement or proposal for each project. Custom functionality and unusual requirements may change the price or timeline.
+        </p>
+
+        <h2>Turnaround targets</h2>
+        <p>
+          One to two weeks is a target for appropriate projects after all required copy, logos, images, access, payment, and approvals are received. Timing depends on project scope and client feedback. It is not a guaranteed completion date unless a written agreement states otherwise.
+        </p>
+
+        <h2>Ownership and third-party materials</h2>
+        <p>
+          Ownership and delivery of custom website files are defined in the applicable service agreement. Fonts, libraries, stock images, integrations, platforms, and other third-party materials remain subject to their own licenses and terms.
+        </p>
+
+        <h2>No performance guarantee</h2>
+        <p>
+          Accessibility, performance, analytics, and search-engine work are completed according to the agreed scope. Search rankings, traffic, leads, revenue, and third-party platform availability cannot be guaranteed.
+        </p>
+
+        <h2>Website use</h2>
+        <p>
+          You may use this website to learn about services and contact Hawkeye Web Design. Do not attempt to disrupt the site, access nonpublic systems, submit malicious code, or misuse the inquiry form.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          Questions about these website terms may be sent to <a href="mailto:david@hawkeyewebdesign.dev">david@hawkeyewebdesign.dev</a>.
+        </p>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal-page__content {
+    max-width: 50rem;
+  }
+
+  .legal-page__updated {
+    margin-block: 1rem 3rem;
+    color: var(--color-muted);
+  }
+
+  .legal-page h2 {
+    margin-block: 2.5rem 0.75rem;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .legal-page p {
+    max-width: 70ch;
+  }
+
+  .legal-page a {
+    color: var(--color-accent);
+  }
+</style>

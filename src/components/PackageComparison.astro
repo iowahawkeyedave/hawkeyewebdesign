@@ -1,0 +1,256 @@
+---
+import { contactEmail, servicePackages, type ServicePackage } from "../data/packages";
+
+interface Props {
+  packages?: ServicePackage[];
+}
+
+const { packages = servicePackages } = Astro.props;
+
+const inquiryHref = (packageName: string) =>
+  `mailto:${contactEmail}?subject=${encodeURIComponent(`${packageName} website inquiry`)}`;
+---
+
+<section class="package-comparison" aria-labelledby="package-comparison-heading">
+  <div class="package-comparison__heading">
+    <p class="package-comparison__label">Package comparison</p>
+    <h2 id="package-comparison-heading">A clear starting point for the work you need</h2>
+    <p>
+      Choose by scope, not guesswork. Advanced features are estimated separately and may move a
+      project into Custom scope.
+    </p>
+  </div>
+
+  <div class="package-comparison__grid">
+    {packages.map((projectPackage, index) => (
+      <article class="package" id={projectPackage.id} aria-labelledby={`${projectPackage.id}-name`}>
+        <div class="package__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
+        <header>
+          <h3 id={`${projectPackage.id}-name`}>{projectPackage.name}</h3>
+          <p class="package__price">
+            <strong>{projectPackage.price}</strong>
+            <span>{projectPackage.priceLabel}</span>
+          </p>
+          <p class="package__fit">{projectPackage.bestFor}</p>
+        </header>
+
+        <dl class="package__details">
+          <div>
+            <dt>Included scope</dt>
+            <dd>
+              <ul>
+                {projectPackage.scope.map((item) => <li>{item}</li>)}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Revisions</dt>
+            <dd>{projectPackage.revisions}</dd>
+          </div>
+          {projectPackage.additionalPages && (
+            <div>
+              <dt>Additional pages</dt>
+              <dd>{projectPackage.additionalPages}</dd>
+            </div>
+          )}
+          <div>
+            <dt>File ownership</dt>
+            <dd>{projectPackage.ownership}</dd>
+          </div>
+          <div>
+            <dt>Optional care</dt>
+            <dd>
+              <strong>{projectPackage.carePlan.price}</strong>
+              {projectPackage.carePlan.qualifier && <span>{projectPackage.carePlan.qualifier}</span>}
+              <span>{projectPackage.carePlan.commitment}</span>
+            </dd>
+          </div>
+        </dl>
+
+        <a class="package__action" href={inquiryHref(projectPackage.name)}>
+          Ask about {projectPackage.name}
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .package-comparison {
+    container-type: inline-size;
+  }
+
+  .package-comparison__heading {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .package-comparison__heading h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+
+  .package-comparison__heading > p:last-child {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .package-comparison__label {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .package-comparison__grid {
+    display: grid;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .package {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+  }
+
+  .package + .package {
+    border-top: 1px solid var(--color-border);
+    border-top: 1px solid color-mix(in srgb, var(--color-muted) 30%, transparent);
+  }
+
+  .package__number {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .package h3 {
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1;
+  }
+
+  .package__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .package__price strong {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1;
+  }
+
+  .package__fit {
+    max-width: 36ch;
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .package__details {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .package__details > div {
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    border-top: 1px solid color-mix(in srgb, var(--color-muted) 22%, transparent);
+  }
+
+  .package__details dt {
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .package__details dd {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .package__details dd > span,
+  .package__details dd > strong {
+    display: block;
+  }
+
+  .package__details dd > strong {
+    color: var(--color-text);
+  }
+
+  .package__details ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .package__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: fit-content;
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .package__action:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+
+  .package__action:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @container (min-width: 52rem) {
+    .package-comparison__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .package {
+      padding-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+    }
+
+    .package:first-child {
+      padding-left: 0;
+    }
+
+    .package:last-child {
+      padding-right: 0;
+    }
+
+    .package + .package {
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+      border-left: 1px solid color-mix(in srgb, var(--color-muted) 30%, transparent);
+    }
+  }
+</style>

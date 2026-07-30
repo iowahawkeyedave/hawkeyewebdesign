@@ -1,107 +1,119 @@
 ---
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Portfolio", href: "/portfolio" },
-  { name: "Contact", href: "/contact" }
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const currentPath = Astro.url.pathname;
+const normalizePath = (path: string) =>
+  path === "/" ? path : path.replace(/\/+$/, "");
+
+const currentPath = normalizePath(Astro.url.pathname);
 ---
 
-<header class="fixed top-0 w-full z-50 bg-black-950/90 backdrop-blur-lg border-b border-gold-600/20">
-  <nav class="container-max section-padding py-3">
-    <div class="flex items-center justify-between">
-      <!-- Logo -->
-      <a href="/" class="flex items-center space-x-3 group">
-        <div class="w-11 h-11 bg-gradient-to-br from-gold-200 via-gold-400 to-gold-700 rounded-xl flex items-center justify-center shadow-lg shadow-gold-900/30">
-          <span class="text-black-950 font-bold text-lg">H</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-gold-300 font-semibold text-xl leading-none tracking-wide">Hawkeye Web Design</span>
-          <span class="text-gold-600 text-[11px] uppercase tracking-[0.18em] leading-none">Studio</span>
-        </div>
-      </a>
+<header class="site-header" data-site-header>
+  <div class="site-header__inner shell">
+    <a class="wordmark" href="/" aria-label="Hawkeye Web Design home">
+      <span class="wordmark__name">Hawkeye Web Design</span>
+      <span class="wordmark__place">Eastern Iowa</span>
+    </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
-        {navItems.map((item) => (
-          <a 
-            href={item.href}
-            class={`relative text-sm font-medium transition-colors duration-200 group ${
-              currentPath === item.href 
-                ? 'text-gold-400' 
-                : 'text-gold-100/90 hover:text-gold-300'
-            }`}
-          >
-            {item.name}
-            <span class={`absolute -bottom-1 left-0 h-0.5 bg-gold-400 transition-all duration-200 ${
-              currentPath === item.href 
-                ? 'w-full' 
-                : 'w-0 group-hover:w-full'
-            }`}></span>
-          </a>
-        ))}
-      </div>
-
-      <!-- CTA Button -->
-      <div class="hidden md:block">
-        <a 
-          href="/contact"
-          class="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-gold-300 to-gold-500 text-black-950 text-sm font-semibold rounded-xl hover:from-gold-200 hover:to-gold-400 transition-all duration-200 transform hover:scale-105 shadow-lg shadow-black-950/40"
-        >
-          Get Started
-        </a>
-      </div>
-
-      <!-- Mobile Menu Button -->
+    <nav class="site-nav" aria-label="Primary navigation">
       <button
-        class="md:hidden p-2 text-gold-400 hover:text-gold-200 transition-colors"
-        id="mobile-menu-button"
-        aria-label="Toggle mobile menu"
+        class="site-nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        data-nav-toggle
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
+        <span class="site-nav__toggle-label">Menu</span>
+        <span class="site-nav__toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
       </button>
-    </div>
 
-    <!-- Mobile Navigation -->
-    <div 
-      class="md:hidden mt-4 pb-4 border-t border-gold-600/20 hidden"
-      id="mobile-menu"
-    >
-      <div class="flex flex-col space-y-3 mt-4 luxury-panel p-4">
-        {navItems.map((item) => (
-          <a 
-            href={item.href}
-            class={`text-sm font-medium transition-colors duration-200 ${
-              currentPath === item.href 
-                ? 'text-gold-400' 
-                : 'text-gold-100 hover:text-gold-300'
-            }`}
-          >
-            {item.name}
-          </a>
-        ))}
-        <a 
-          href="/contact"
-          class="inline-flex items-center justify-center mt-2 px-6 py-2.5 bg-gradient-to-r from-gold-300 to-gold-500 text-black-950 text-sm font-semibold rounded-xl hover:from-gold-200 hover:to-gold-400 transition-all duration-200"
-        >
-          Get Started
+      <div class="site-nav__panel" id="primary-navigation" data-nav-panel>
+        <ul class="site-nav__links" role="list">
+          {navItems.map((item) => {
+            const isCurrent = currentPath === item.href;
+
+            return (
+              <li>
+                <a
+                  class="site-nav__link"
+                  href={item.href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  data-nav-link
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <a class="button button-primary site-nav__action" href="mailto:david@hawkeyewebdesign.dev">
+          Email David
         </a>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </div>
 </header>
 
 <script>
-  // Mobile menu toggle
-  const button = document.getElementById('mobile-menu-button');
-  const menu = document.getElementById('mobile-menu');
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const toggle = header?.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const panel = header?.querySelector<HTMLElement>("[data-nav-panel]");
+  const mobileQuery = window.matchMedia("(max-width: 47.999rem)");
 
-  button?.addEventListener('click', () => {
-    menu?.classList.toggle('hidden');
-  });
+  if (header && toggle && panel) {
+    header.dataset.navReady = "true";
+
+    const setOpen = (open: boolean, returnFocus = false) => {
+      toggle.setAttribute("aria-expanded", String(open));
+
+      if (open) {
+        header.dataset.navOpen = "true";
+        requestAnimationFrame(() => {
+          panel.querySelector<HTMLAnchorElement>("[data-nav-link]")?.focus();
+        });
+      } else {
+        const focusWasInPanel = panel.contains(document.activeElement);
+        delete header.dataset.navOpen;
+        if (returnFocus || (mobileQuery.matches && focusWasInPanel)) toggle.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!isOpen);
+    });
+
+    panel.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false, true);
+      }
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (
+        toggle.getAttribute("aria-expanded") === "true" &&
+        event.target instanceof Node &&
+        !header.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    });
+
+    mobileQuery.addEventListener("change", (event) => {
+      if (!event.matches) setOpen(false);
+    });
+  }
 </script>

@@ -1,119 +1,61 @@
 # Hawkeye Web Design
 
-Professional web design and development services website built with modern technologies for optimal performance and user experience.
+The marketing website for Hawkeye Web Design, an Eastern Iowa web design studio serving small businesses in the Cedar Rapids and Iowa City corridor.
 
-## 🎯 About
+## Stack
 
-Hawkeye Web Design is a professional web design business website showcasing services, portfolio, and expertise in creating exceptional web experiences. The site features a stunning black and gold theme with responsive design and modern animations.
+- Astro 7 static site generation
+- TypeScript
+- Plain, mobile-first CSS
+- Self-hosted Barlow Semi Condensed and Atkinson Hyperlegible Next fonts
+- Astro sitemap generation
 
-## ✨ Features
+There are no React components, client-side framework islands, or Tailwind build dependencies.
 
-- **Responsive Design** - Mobile-first approach with seamless experience across all devices
-- **Modern Animations** - Smooth transitions and engaging animations throughout
-- **SEO Optimized** - Built-in sitemap, meta tags, and performance optimizations
-- **Contact Forms** - Interactive contact forms with validation
-- **Portfolio Showcase** - Filterable portfolio with client testimonials and results
-- **Service Packages** - Detailed service offerings with pricing and processes
-- **Performance** - Lightning-fast loading with Astro's static site generation
+## Local development
 
-## 🛠️ Tech Stack
+Requires Node.js 22.12 or newer.
 
-- **[Astro](https://astro.build/)** - Static site generator for optimal performance
-- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe development
-- **[React](https://reactjs.org/)** - Interactive components
-- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[shadcn/ui](https://ui.shadcn.com/)** - Modern component library
-- **[Lucide React](https://lucide.dev/)** - Beautiful icons
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ and npm
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/iowahawkeyedave/hawkeyewebdesign.git
-cd hawkeyewebdesign
-```
-
-2. Install dependencies:
 ```bash
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-4. Open your browser to `http://localhost:4321`
+The local site is available at `http://localhost:4321`.
 
-## 📝 Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm install` | Install project dependencies |
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build locally |
-| `npm run astro ...` | Run Astro CLI commands |
-
-## 🏗️ Project Structure
-
-```
-/
-├── public/           # Static assets (favicon, robots.txt)
-├── src/
-│   ├── components/   # Reusable UI components
-│   │   └── ui/       # shadcn/ui components
-│   ├── layouts/      # Page layouts
-│   ├── lib/          # Utility functions
-│   ├── pages/        # Website pages (routes)
-│   └── styles/       # Global styles and Tailwind config
-├── CLAUDE.md         # AI team configuration
-└── tailwind.config.mjs
-```
-
-## 🎨 Design System
-
-The website uses a custom black and gold color palette:
-
-- **Primary Gold**: Various shades from `gold-400` to `gold-600`
-- **Background Black**: From `black-900` to `black-950`
-- **Accents**: Gradient combinations for visual impact
-
-## 🚢 Deployment
-
-This project can be deployed to various platforms:
-
-### Vercel (Recommended)
-1. Connect your GitHub repository to Vercel
-2. Vercel will auto-detect Astro and deploy instantly
-
-### Netlify
-1. Connect your GitHub repository to Netlify
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-
-### GitHub Pages
 ```bash
 npm run build
-npx gh-pages -d dist
+npm run preview
 ```
 
-## 🤖 AI Development Team
+Production output is written to `dist/`.
 
-This project is configured with specialized AI agents for development tasks. See `CLAUDE.md` for the complete team configuration.
+## Contact form delivery
 
-## 📄 License
+Without additional configuration, the inquiry form validates the project details and opens a populated email draft addressed to `david@hawkeyewebdesign.dev`. A real form-delivery endpoint can be enabled with all three variables below:
 
-This project is proprietary software for Hawkeye Web Design.
+```dotenv
+PUBLIC_CONTACT_FORM_ENDPOINT=https://example-form-provider.test/your-endpoint
+PUBLIC_CONTACT_FORM_PROVIDER_NAME=Example Form Provider
+PUBLIC_CONTACT_FORM_PROVIDER_PRIVACY_URL=https://example-form-provider.test/privacy
+```
 
-## 📞 Contact
+The build intentionally fails if an endpoint is set without the provider name and privacy-policy URL. This keeps the public privacy disclosure in sync with the configured data processor.
 
-For inquiries about web design services:
-- Email: hello@hawkeyewebdesign.com
-- Phone: (555) 123-4567
-- Website: [hawkeyewebdesign.com](https://hawkeyewebdesign.com)
+## Deployment
+
+The site is deployed as a static site on Render.
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Production domain: `https://hawkeyewebdesign.dev`
+
+The legacy `/about` and `/portfolio` routes currently emit static fallback redirects and are excluded from the sitemap. Configure permanent Render redirect rules from `/about` to `/#studio` and `/portfolio` to `/#process` before removing the fallback pages.
+
+## Content and pricing
+
+Package details and shared service policies live in `src/data/packages.ts`. Update that file first when pricing, included revisions, care-plan terms, or ownership language changes.
+
+## License
+
+Proprietary software for Hawkeye Web Design.
