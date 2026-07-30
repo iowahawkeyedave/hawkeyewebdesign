@@ -1,128 +1,57 @@
 ---
 const currentYear = new Date().getFullYear();
 
-const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Portfolio", href: "/portfolio" },
+const primaryLinks = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const services = [
-  { name: "Web Design", href: "/services#web-design" },
-  { name: "Web Development", href: "/services#web-development" },
-  { name: "SEO Optimization", href: "/services#seo" },
-  { name: "E-commerce", href: "/services#ecommerce" },
-];
-
-const socialLinks = [
-  { name: "LinkedIn", href: "#", icon: "linkedin" },
-  { name: "Twitter", href: "#", icon: "twitter" },
-  { name: "Instagram", href: "#", icon: "instagram" },
-  { name: "Facebook", href: "#", icon: "facebook" },
+const utilityLinks = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 ---
 
-<footer class="bg-black-950/80 border-t border-gold-600/20 backdrop-blur-sm">
-  <div class="container-max section-padding">
-    <!-- Main Footer Content -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-      <!-- Company Info -->
-      <div class="lg:col-span-2">
-        <a href="/" class="flex items-center space-x-3 mb-4 group">
-          <div class="w-10 h-10 bg-gradient-to-br from-gold-200 via-gold-400 to-gold-700 rounded-xl flex items-center justify-center">
-            <span class="text-black-950 font-bold text-lg">H</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="text-gold-300 font-semibold text-xl leading-none tracking-wide">Hawkeye Web Design</span>
-            <span class="text-gold-600 text-[11px] uppercase tracking-[0.18em] leading-none">Studio</span>
-          </div>
-        </a>
-        <p class="text-gold-200 text-sm mb-4 max-w-md">
-          Dark, elegant, conversion-focused websites built for service businesses that want more qualified leads and stronger brand authority.
-        </p>
-        <div class="flex space-x-4">
-          {socialLinks.map((social) => (
-            <a 
-              href={social.href}
-              class="w-10 h-10 bg-gold-600/10 rounded-xl flex items-center justify-center text-gold-400 hover:bg-gold-500/20 hover:text-gold-200 transition-all duration-200"
-              aria-label={social.name}
-            >
-              {social.icon === 'linkedin' && (
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-              )}
-              {social.icon === 'twitter' && (
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                </svg>
-              )}
-              {social.icon === 'instagram' && (
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.017 0C8.396 0 7.989.016 6.756.072 5.526.127 4.71.345 3.995.63a5.985 5.985 0 00-2.162 1.407A5.985 5.985 0 00.63 3.995c-.285.715-.503 1.531-.558 2.761C.016 7.989 0 8.396 0 12.017s.016 4.028.072 5.261c.055 1.23.273 2.046.558 2.761a5.985 5.985 0 001.407 2.162 5.985 5.985 0 002.162 1.407c.715.285 1.531.503 2.761.558 1.233.056 1.64.072 5.261.072s4.028-.016 5.261-.072c1.23-.055 2.046-.273 2.761-.558a5.985 5.985 0 002.162-1.407 5.985 5.985 0 001.407-2.162c.285-.715.503-1.531.558-2.761.056-1.233.072-1.64.072-5.261s-.016-4.028-.072-5.261c-.055-1.23-.273-2.046-.558-2.761a5.985 5.985 0 00-1.407-2.162A5.985 5.985 0 0020.978.63c-.715-.285-1.531-.503-2.761-.558C16.985.016 16.578 0 12.017 0z"/>
-                </svg>
-              )}
-              {social.icon === 'facebook' && (
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-              )}
-            </a>
-          ))}
-        </div>
-      </div>
+<footer class="site-footer">
+  <div class="site-footer__main shell">
+    <div class="site-footer__intro">
+      <a class="wordmark wordmark--footer" href="/" aria-label="Hawkeye Web Design home">
+        <span class="wordmark__name">Hawkeye Web Design</span>
+        <span class="wordmark__place">Eastern Iowa</span>
+      </a>
+      <p>
+        Fast, practical websites for small businesses in Cedar Rapids, Iowa City,
+        Coralville, North Liberty, and nearby communities.
+      </p>
+      <a class="site-footer__email" href="mailto:david@hawkeyewebdesign.dev">
+        david@hawkeyewebdesign.dev
+      </a>
+    </div>
 
-      <!-- Quick Links -->
+    <nav class="site-footer__nav" aria-label="Footer navigation">
       <div>
-        <h3 class="text-gold-400 font-semibold text-sm uppercase tracking-[0.15em] mb-4">Quick Links</h3>
-        <ul class="space-y-3">
-          {quickLinks.map((link) => (
-            <li>
-              <a 
-                href={link.href}
-                class="text-gold-200 hover:text-gold-300 text-sm transition-colors duration-200"
-              >
-                {link.name}
-              </a>
-            </li>
+        <h2>Explore</h2>
+        <ul role="list">
+          {primaryLinks.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
           ))}
         </ul>
       </div>
 
-      <!-- Services -->
       <div>
-        <h3 class="text-gold-400 font-semibold text-sm uppercase tracking-[0.15em] mb-4">Services</h3>
-        <ul class="space-y-3">
-          {services.map((service) => (
-            <li>
-              <a 
-                href={service.href}
-                class="text-gold-200 hover:text-gold-300 text-sm transition-colors duration-200"
-              >
-                {service.name}
-              </a>
-            </li>
+        <h2>Details</h2>
+        <ul role="list">
+          {utilityLinks.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
           ))}
         </ul>
       </div>
-    </div>
+    </nav>
+  </div>
 
-    <!-- Bottom Bar -->
-    <div class="pt-8 border-t border-gold-600/20">
-      <div class="flex flex-col md:flex-row justify-between items-center">
-        <p class="text-gold-300 text-sm">
-          © {currentYear} Hawkeye Web Design. All rights reserved.
-        </p>
-        <div class="flex space-x-6 mt-4 md:mt-0">
-          <a href="/privacy" class="text-gold-300 hover:text-gold-200 text-sm transition-colors duration-200">
-            Privacy Policy
-          </a>
-          <a href="/terms" class="text-gold-300 hover:text-gold-200 text-sm transition-colors duration-200">
-            Terms of Service
-          </a>
-        </div>
-      </div>
-    </div>
+  <div class="site-footer__base shell">
+    <p>© {currentYear} Hawkeye Web Design.</p>
+    <p>Designed and built by David Cornish in Eastern Iowa.</p>
   </div>
 </footer>

@@ -1,44 +1,82 @@
 ---
+import "@fontsource/atkinson-hyperlegible-next/latin-400.css";
+import "@fontsource/atkinson-hyperlegible-next/latin-700.css";
+import "@fontsource/barlow-semi-condensed/latin-600.css";
+import "@fontsource/barlow-semi-condensed/latin-700.css";
+
 export interface Props {
   title: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
-const { title, description = "Professional web design services by Hawkeye Web Design", image = "/favicon.svg" } = Astro.props;
+const {
+  title,
+  description = "Fast, practical websites for small businesses in Cedar Rapids, Iowa City, Coralville, North Liberty, and across Eastern Iowa.",
+  image,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://hawkeyewebdesign.dev");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const socialImageUrl = image ? new URL(image, siteUrl) : undefined;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Hawkeye Web Design",
+  url: siteUrl.href,
+  email: "david@hawkeyewebdesign.dev",
+  founder: {
+    "@type": "Person",
+    name: "David Cornish",
+  },
+  areaServed: [
+    { "@type": "City", name: "Cedar Rapids, Iowa" },
+    { "@type": "City", name: "Iowa City, Iowa" },
+    { "@type": "City", name: "Coralville, Iowa" },
+    { "@type": "City", name: "North Liberty, Iowa" },
+  ],
+};
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- SEO Meta Tags -->
+    <meta name="description" content={description} />
+    <meta name="author" content="David Cornish" />
+    <meta name="theme-color" content="#121311" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:site_name" content="Hawkeye Web Design" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content={canonicalUrl} />
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+
+    <meta name="twitter:card" content={socialImageUrl ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
-    
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <title>{title}</title>
-    
-    <!-- Preconnect to fonts for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="min-h-screen bg-black-950 text-gold-100 antialiased">
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <slot />
-    
-    <style is:global>
-      @import '../styles/globals.css';
-    </style>
   </body>
 </html>
+
+<style is:global>
+  @import "../styles/globals.css";
+</style>

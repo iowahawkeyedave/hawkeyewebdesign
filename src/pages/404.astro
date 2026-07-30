@@ -1,0 +1,72 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Page Not Found | Hawkeye Web Design"
+  description="The requested Hawkeye Web Design page could not be found."
+  noindex={true}
+>
+  <Header />
+  <main id="main-content" class="site-main">
+    <section class="section not-found">
+      <div class="shell not-found__content">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <p class="eyebrow">Page not found</p>
+        <h1>This page is no longer on the workbench.</h1>
+        <p>The address may have changed, or the page may have been retired during the site redesign.</p>
+        <div class="not-found__actions">
+          <a class="button button-primary" href="/">Return home</a>
+          <a class="button button-secondary" href="/services">View services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .not-found {
+    min-height: 70vh;
+    display: grid;
+    align-items: center;
+  }
+
+  .not-found__content {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .not-found__code {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    color: var(--color-surface-raised);
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 30vw, 24rem);
+    font-weight: 700;
+    line-height: 0.72;
+    pointer-events: none;
+  }
+
+  .not-found h1,
+  .not-found p:not(.not-found__code) {
+    position: relative;
+    max-width: 42rem;
+  }
+
+  .not-found > p {
+    color: var(--color-muted);
+  }
+
+  .not-found__actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

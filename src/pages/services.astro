@@ -1,380 +1,183 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import PackageComparison from "../components/PackageComparison.astro";
+import Layout from "../layouts/Layout.astro";
+import {
+  addOns,
+  carePlanDetails,
+  clientResponsibilities,
+  contactEmail,
+  ownershipTerms,
+  serviceFaqs,
+  serviceProcess,
+  standardServiceExclusions,
+} from "../data/packages";
 
-const services = [
-  {
-    id: "web-design",
-    title: "Web Design",
-    subtitle: "Beautiful, User-Centered Design",
-    description: "We create stunning, intuitive designs that capture your brand's essence and provide exceptional user experiences across all devices.",
-    icon: "🎨",
-    features: [
-      "Custom UI/UX Design",
-      "Responsive Design",
-      "Brand Identity Development",
-      "Wireframing & Prototyping",
-      "User Experience Optimization",
-      "Visual Design Systems"
-    ],
-    process: [
-      { step: "Discovery", desc: "Understanding your brand and goals" },
-      { step: "Research", desc: "Analyzing your audience and competitors" },
-      { step: "Design", desc: "Creating mockups and prototypes" },
-      { step: "Feedback", desc: "Refining based on your input" },
-      { step: "Delivery", desc: "Final design assets and guidelines" }
-    ],
-    startingPrice: "$2,500",
-    timeline: "2-4 weeks"
-  },
-  {
-    id: "web-development",
-    title: "Web Development",
-    subtitle: "Fast, Secure, Scalable Solutions",
-    description: "We build high-performance websites using cutting-edge technologies, ensuring your site loads quickly and works flawlessly.",
-    icon: "💻",
-    features: [
-      "Custom Web Development",
-      "E-commerce Solutions",
-      "Content Management Systems",
-      "API Integration",
-      "Database Design",
-      "Performance Optimization"
-    ],
-    process: [
-      { step: "Planning", desc: "Technical requirements and architecture" },
-      { step: "Development", desc: "Building with modern technologies" },
-      { step: "Testing", desc: "Comprehensive quality assurance" },
-      { step: "Optimization", desc: "Performance and security tuning" },
-      { step: "Launch", desc: "Deployment and go-live support" }
-    ],
-    startingPrice: "$3,500",
-    timeline: "4-8 weeks"
-  },
-  {
-    id: "seo",
-    title: "SEO Optimization",
-    subtitle: "Drive Organic Traffic & Growth",
-    description: "Improve your search engine rankings and attract more qualified visitors with our comprehensive SEO strategies.",
-    icon: "📈",
-    features: [
-      "Technical SEO Audit",
-      "Keyword Research & Strategy",
-      "On-Page Optimization",
-      "Content Strategy",
-      "Local SEO",
-      "Performance Monitoring"
-    ],
-    process: [
-      { step: "Audit", desc: "Comprehensive SEO analysis" },
-      { step: "Strategy", desc: "Custom SEO roadmap" },
-      { step: "Implementation", desc: "On-page and technical optimizations" },
-      { step: "Content", desc: "SEO-optimized content creation" },
-      { step: "Monitor", desc: "Ongoing tracking and reporting" }
-    ],
-    startingPrice: "$1,500",
-    timeline: "Ongoing"
-  },
-  {
-    id: "ecommerce",
-    title: "E-commerce Development",
-    subtitle: "Online Stores That Convert",
-    description: "Complete e-commerce solutions that provide seamless shopping experiences and drive sales for your business.",
-    icon: "🛒",
-    features: [
-      "Custom E-commerce Design",
-      "Shopping Cart Development",
-      "Payment Gateway Integration",
-      "Inventory Management",
-      "Order Processing Systems",
-      "Mobile Commerce Optimization"
-    ],
-    process: [
-      { step: "Requirements", desc: "Understanding your business needs" },
-      { step: "Platform", desc: "Selecting the right e-commerce solution" },
-      { step: "Design", desc: "Creating conversion-focused designs" },
-      { step: "Development", desc: "Building secure, scalable systems" },
-      { step: "Integration", desc: "Payment, shipping, and third-party tools" }
-    ],
-    startingPrice: "$5,000",
-    timeline: "6-12 weeks"
-  }
-];
-
-const packages = [
-  {
-    name: "Starter",
-    price: "$2,999",
-    description: "Perfect for small businesses and startups",
-    features: [
-      "5-page responsive website",
-      "Custom design",
-      "Mobile optimization",
-      "Basic SEO setup",
-      "Contact form",
-      "Social media integration",
-      "1 month support"
-    ],
-    popular: false
-  },
-  {
-    name: "Professional",
-    price: "$4,999",
-    description: "Ideal for growing businesses",
-    features: [
-      "10-page responsive website",
-      "Custom design & branding",
-      "Advanced SEO optimization",
-      "Blog/News section",
-      "Google Analytics setup",
-      "Email marketing integration",
-      "3 months support",
-      "Performance optimization"
-    ],
-    popular: true
-  },
-  {
-    name: "Enterprise",
-    price: "$9,999",
-    description: "Complete solution for established businesses",
-    features: [
-      "Unlimited pages",
-      "Custom web application",
-      "E-commerce functionality",
-      "Advanced CMS",
-      "Third-party integrations",
-      "Custom features",
-      "6 months support",
-      "Ongoing maintenance",
-      "Priority support"
-    ],
-    popular: false
-  }
-];
-
-const faqs = [
-  {
-    question: "How long does it take to build a website?",
-    answer: "Project timelines vary based on complexity. A simple brochure website typically takes 2-4 weeks, while complex e-commerce sites may take 8-12 weeks. We'll provide a detailed timeline during our initial consultation."
-  },
-  {
-    question: "Do you provide ongoing maintenance and support?",
-    answer: "Yes! We offer various support packages including regular updates, security monitoring, backup services, and technical support. We believe in long-term partnerships with our clients."
-  },
-  {
-    question: "Can you help improve my existing website's SEO?",
-    answer: "Absolutely. We offer comprehensive SEO audits and optimization services for existing websites. We'll identify areas for improvement and implement strategies to boost your search rankings."
-  },
-  {
-    question: "What's included in your e-commerce solutions?",
-    answer: "Our e-commerce solutions include custom design, product catalog management, secure payment processing, inventory tracking, order management, and mobile optimization. We can integrate with popular platforms or build custom solutions."
-  }
-];
+const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Website project inquiry")}`;
 ---
 
-<Layout 
-  title="Our Services - Hawkeye Web Design"
-  description="Professional web design, development, and SEO services. Custom solutions for businesses of all sizes. Get a free consultation today."
+<Layout
+  title="Website Packages & Services | Hawkeye Web Design"
+  description="Straightforward website packages for Eastern Iowa small businesses, with clear pricing, ownership, revision limits, optional care plans, and custom project options."
 >
   <Header />
-  
-  <main class="pt-20">
-    <!-- Hero Section -->
-    <section class="section-padding bg-gradient-to-br from-black-950 via-black-900 to-black-950">
-      <div class="container-max">
-        <div class="max-w-4xl mx-auto text-center">
-          <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-fade-in">
-            Our <span class="gradient-text">Services</span>
-          </h1>
-          <p class="text-xl md:text-2xl text-gold-200 mb-8 leading-relaxed animate-slide-in-left">
-            Comprehensive web solutions designed to grow your business and 
-            establish a powerful online presence that converts visitors into customers.
+
+  <main id="main-content" class="services-page">
+    <section class="services-hero" aria-labelledby="services-title">
+      <div class="services-shell services-hero__grid">
+        <div>
+          <p class="services-eyebrow">Website services for Eastern Iowa</p>
+          <h1 id="services-title">Know the scope before the work starts.</h1>
+        </div>
+        <div class="services-hero__summary">
+          <p>
+            Straightforward websites for small businesses in Cedar Rapids, Iowa City, Coralville,
+            North Liberty, and the surrounding corridor.
           </p>
+          <p>
+            The target turnaround is one to two weeks after you supply the required content. Final
+            timing depends on scope and timely feedback.
+          </p>
+          <a class="services-primary-action" href={emailHref}>Email David about your project</a>
         </div>
       </div>
     </section>
 
-    <!-- Services Detail Section -->
-    <section class="section-padding bg-black-900">
-      <div class="container-max">
-        <div class="space-y-24">
-          {services.map((service, index) => (
-            <div id={service.id} class={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
-              <div class={index % 2 === 1 ? 'lg:col-start-2' : ''}>
-                <div class="text-6xl mb-6">{service.icon}</div>
-                <h2 class="text-4xl font-bold mb-4">
-                  <span class="gradient-text">{service.title}</span>
-                </h2>
-                <h3 class="text-xl text-gold-300 mb-6">{service.subtitle}</h3>
-                <p class="text-gold-200 text-lg mb-8 leading-relaxed">
-                  {service.description}
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 mb-8">
-                  <div>
-                    <div class="text-sm text-gold-400 font-semibold">Starting at</div>
-                    <div class="text-2xl font-bold text-gold-300">{service.startingPrice}</div>
-                  </div>
-                  <div>
-                    <div class="text-sm text-gold-400 font-semibold">Timeline</div>
-                    <div class="text-2xl font-bold text-gold-300">{service.timeline}</div>
-                  </div>
-                </div>
-                
-                <Button client:load className="bg-gradient-to-r from-gold-400 to-gold-600 text-black-950 hover:from-gold-500 hover:to-gold-700 px-8 py-3 text-lg font-semibold">
-                  Get Started
-                </Button>
+    <div class="services-shell services-section">
+      <PackageComparison />
+    </div>
+
+    <section class="services-section services-section--surface" aria-labelledby="addons-title">
+      <div class="services-shell services-split">
+        <div>
+          <p class="services-eyebrow">Beyond the standard build</p>
+          <h2 id="addons-title">Advanced features are quoted separately.</h2>
+          <p class="services-lede">
+            These features need discovery and custom estimating. Depending on complexity, they may
+            move a Starter or Business project into Custom scope.
+          </p>
+        </div>
+        <ul class="services-rule-list" aria-label="Available add-ons">
+          {addOns.map((addOn, index) => (
+            <li><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{addOn}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="services-section" aria-labelledby="working-together-title">
+      <div class="services-shell">
+        <div class="services-heading">
+          <p class="services-eyebrow">A clean handoff starts with clear roles</p>
+          <h2 id="working-together-title">What you provide. What you own.</h2>
+        </div>
+
+        <div class="services-responsibility-grid">
+          <article>
+            <h3>Your part before and during the build</h3>
+            <ul class="services-check-list">
+              {clientResponsibilities.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+          <article>
+            <h3>Your ownership after payment</h3>
+            <ul class="services-check-list">
+              {ownershipTerms.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        </div>
+
+        <aside class="services-note" aria-labelledby="editing-note-title">
+          <h3 id="editing-note-title">A note about content</h3>
+          <p>
+            Light editing of supplied copy is fine. Substantive copywriting and brand identity work
+            are separate services, so they can be scoped and priced honestly before work starts.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services-section services-section--surface" aria-labelledby="care-title">
+      <div class="services-shell services-care-grid">
+        <div>
+          <p class="services-eyebrow">Support after launch</p>
+          <h2 id="care-title">Care when you want it. No long-term commitment.</h2>
+          <p class="services-lede">{carePlanDetails.introduction}</p>
+          <p>{carePlanDetails.note}</p>
+        </div>
+
+        <div class="services-care-details">
+          <div>
+            <h3>Potential care-plan work</h3>
+            <ul class="services-check-list">
+              {carePlanDetails.mayInclude.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Outside the standard offer</h3>
+            <ul class="services-check-list services-check-list--plain">
+              {standardServiceExclusions.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" aria-labelledby="process-title">
+      <div class="services-shell">
+        <div class="services-heading">
+          <p class="services-eyebrow">From inquiry to handoff</p>
+          <h2 id="process-title">Three steps, with no mystery in the middle.</h2>
+        </div>
+
+        <ol class="services-process-list">
+          {serviceProcess.map((step, index) => (
+            <li>
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
               </div>
-              
-              <div class={index % 2 === 1 ? 'lg:col-start-1' : ''}>
-                <div class="space-y-8">
-                  <!-- Features -->
-                  <Card client:load className="bg-black-800/50 border-gold-600/20">
-                    <CardHeader>
-                      <CardTitle className="text-gold-400">What's Included</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {service.features.map((feature) => (
-                          <div class="flex items-center text-gold-200 text-sm">
-                            <span class="w-2 h-2 bg-gold-400 rounded-full mr-3 flex-shrink-0"></span>
-                            {feature}
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                  
-                  <!-- Process -->
-                  <Card client:load className="bg-black-800/50 border-gold-600/20">
-                    <CardHeader>
-                      <CardTitle className="text-gold-400">Our Process</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div class="space-y-4">
-                        {service.process.map((step, stepIndex) => (
-                          <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 bg-gold-400 text-black-950 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
-                              {stepIndex + 1}
-                            </div>
-                            <div>
-                              <div class="text-gold-300 font-semibold">{step.step}</div>
-                              <div class="text-gold-200 text-sm">{step.desc}</div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="services-section services-section--surface" aria-labelledby="faq-title">
+      <div class="services-shell services-faq-grid">
+        <div class="services-heading">
+          <p class="services-eyebrow">Common questions</p>
+          <h2 id="faq-title">The details most owners ask about.</h2>
+        </div>
+
+        <div class="services-faq-list">
+          {serviceFaqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Packages Section -->
-    <section class="section-padding bg-gradient-to-br from-black-950 to-black-900">
-      <div class="container-max">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold mb-4">
-            Service <span class="gradient-text">Packages</span>
-          </h2>
-          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
-            Choose the perfect package for your business needs
+    <section class="services-cta" aria-labelledby="services-cta-title">
+      <div class="services-shell services-cta__grid">
+        <div>
+          <p class="services-eyebrow">Start with an email</p>
+          <h2 id="services-cta-title">Tell David what your business needs.</h2>
+        </div>
+        <div>
+          <p>
+            Include your business name, the package you are considering, and a short description of
+            the project. David will reply within two business days.
           </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {packages.map((pkg) => (
-            <Card client:load className={`relative ${pkg.popular ? 'border-gold-400 bg-gradient-to-b from-gold-400/5 to-transparent' : 'bg-black-800/50 border-gold-600/20'} hover:border-gold-400/40 transition-all duration-300`}>
-              {pkg.popular && (
-                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span class="bg-gold-400 text-black-950 px-4 py-2 rounded-full text-sm font-semibold">
-                    Most Popular
-                  </span>
-                </div>
-              )}
-              
-              <CardHeader className="text-center pt-8">
-                <CardTitle className="text-gold-400 text-2xl mb-2">{pkg.name}</CardTitle>
-                <div class="text-4xl font-bold text-gold-300 mb-2">{pkg.price}</div>
-                <CardDescription className="text-gold-200">
-                  {pkg.description}
-                </CardDescription>
-              </CardHeader>
-              
-              <CardContent>
-                <ul class="space-y-3 mb-8">
-                  {pkg.features.map((feature) => (
-                    <li class="flex items-center text-gold-200 text-sm">
-                      <span class="w-2 h-2 bg-gold-400 rounded-full mr-3 flex-shrink-0"></span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                
-                <Button client:load className={`w-full py-3 text-lg font-semibold ${
-                  pkg.popular 
-                    ? 'bg-gradient-to-r from-gold-400 to-gold-600 text-black-950 hover:from-gold-500 hover:to-gold-700'
-                    : 'border border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-black-950'
-                }`} variant={pkg.popular ? 'default' : 'outline'}>
-                  Choose {pkg.name}
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section-padding bg-black-800">
-      <div class="container-max">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold mb-4">
-            Frequently Asked <span class="gradient-text">Questions</span>
-          </h2>
-          <p class="text-xl text-gold-200 max-w-2xl mx-auto">
-            Get answers to common questions about our services
-          </p>
-        </div>
-
-        <div class="max-w-4xl mx-auto space-y-6">
-          {faqs.map((faq) => (
-            <Card client:load className="bg-black-900/50 border-gold-600/20 hover:border-gold-400/40 transition-all duration-300">
-              <CardHeader>
-                <CardTitle className="text-gold-400 text-xl">{faq.question}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p class="text-gold-200 leading-relaxed">{faq.answer}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="section-padding bg-gradient-to-r from-gold-400 to-gold-600">
-      <div class="container-max text-center">
-        <h2 class="text-4xl md:text-5xl font-bold text-black-950 mb-4">
-          Ready to Get Started?
-        </h2>
-        <p class="text-xl text-black-800 mb-8 max-w-2xl mx-auto">
-          Let's discuss your project and create a custom solution that meets your specific needs and budget.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button client:load className="bg-black-950 text-gold-400 hover:bg-black-800 px-8 py-4 text-lg font-semibold">
-            Get Free Consultation
-          </Button>
-          <Button client:load className="border-2 border-black-950 text-black-950 hover:bg-black-950 hover:text-gold-400 px-8 py-4 text-lg font-semibold" variant="outline">
-            View Portfolio
-          </Button>
+          <div class="services-cta__actions">
+            <a class="services-primary-action" href={emailHref}>Email {contactEmail}</a>
+            <a class="services-text-link" href="/contact">Use the project inquiry form</a>
+          </div>
         </div>
       </div>
     </section>
@@ -382,3 +185,412 @@ const faqs = [
 
   <Footer />
 </Layout>
+
+<style>
+  .services-page {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .services-shell {
+    width: min(100% - 2rem, 75rem);
+    margin-inline: auto;
+  }
+
+  .services-hero,
+  .services-section,
+  .services-cta {
+    padding-block: clamp(4.5rem, 10vw, 9rem);
+  }
+
+  .services-hero {
+    padding-top: clamp(7rem, 14vw, 11rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .services-hero__grid,
+  .services-split,
+  .services-care-grid,
+  .services-faq-grid,
+  .services-cta__grid {
+    display: grid;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .services-hero h1,
+  .services-section h2,
+  .services-cta h2 {
+    max-width: 12ch;
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+  }
+
+  .services-section h2,
+  .services-cta h2 {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    line-height: 1;
+  }
+
+  .services-hero__summary,
+  .services-heading,
+  .services-lede {
+    max-width: 42rem;
+  }
+
+  .services-hero__summary {
+    align-self: end;
+  }
+
+  .services-hero__summary p,
+  .services-lede,
+  .services-care-grid > div > p,
+  .services-cta__grid > div > p {
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+  }
+
+  .services-eyebrow {
+    margin: 0 0 1rem;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .services-primary-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 1rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 4px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .services-primary-action:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .services-primary-action:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  .services-text-link:focus-visible,
+  .services-faq-list summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .services-section--surface {
+    background: var(--color-surface);
+  }
+
+  .services-rule-list,
+  .services-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services-rule-list li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-border);
+    border-top: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 700;
+  }
+
+  .services-rule-list li:last-child {
+    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+  }
+
+  .services-rule-list span {
+    color: var(--color-accent);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+  }
+
+  .services-heading {
+    display: grid;
+    gap: 0;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .services-responsibility-grid {
+    display: grid;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .services-responsibility-grid article {
+    padding-block: 2rem;
+  }
+
+  .services-responsibility-grid article + article {
+    border-top: 1px solid var(--color-border);
+    border-top: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+  }
+
+  .services-responsibility-grid h3,
+  .services-care-details h3,
+  .services-note h3 {
+    margin: 0 0 1.25rem;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .services-check-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .services-check-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--color-muted);
+  }
+
+  .services-check-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.72em;
+    left: 0;
+    width: 0.5rem;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  .services-check-list--plain li::before {
+    background: var(--color-muted);
+  }
+
+  .services-note {
+    display: grid;
+    grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+
+  .services-note h3,
+  .services-note p {
+    margin-block: 0;
+  }
+
+  .services-note p {
+    color: var(--color-muted);
+  }
+
+  .services-care-details {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .services-care-details > div {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .services-process-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border-block: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .services-process-list li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .services-process-list li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .services-process-list > li > span {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .services-process-list h3 {
+    margin: 0 0 0.5rem;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .services-process-list p {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .services-faq-list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .services-faq-list details {
+    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+  }
+
+  .services-faq-list summary {
+    position: relative;
+    min-height: 44px;
+    padding: 1.25rem 2.25rem 1.25rem 0;
+    color: var(--color-text);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+
+  .services-faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .services-faq-list summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    transform: translateY(-50%);
+  }
+
+  .services-faq-list details[open] summary::after {
+    content: "−";
+  }
+
+  .services-faq-list p {
+    max-width: 65ch;
+    margin: 0;
+    padding: 0 2.25rem 1.5rem 0;
+    color: var(--color-muted);
+  }
+
+  .services-cta {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface-raised);
+  }
+
+  .services-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+  }
+
+  .services-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text);
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (min-width: 52rem) {
+    .services-hero__grid,
+    .services-split,
+    .services-care-grid,
+    .services-faq-grid,
+    .services-cta__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+      align-items: start;
+    }
+
+    .services-responsibility-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-responsibility-grid article {
+      padding: 2.5rem;
+    }
+
+    .services-responsibility-grid article:first-child {
+      padding-left: 0;
+    }
+
+    .services-responsibility-grid article:last-child {
+      padding-right: 0;
+    }
+
+    .services-responsibility-grid article + article {
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+      border-left: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+    }
+
+    .services-process-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .services-process-list li {
+      grid-template-columns: 2.25rem 1fr;
+      padding: 2rem;
+    }
+
+    .services-process-list li:first-child {
+      padding-left: 0;
+    }
+
+    .services-process-list li:last-child {
+      padding-right: 0;
+    }
+
+    .services-process-list li + li {
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+    }
+
+    .services-faq-grid .services-heading {
+      position: sticky;
+      top: 7rem;
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 35rem) {
+    .services-note {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .services-primary-action {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services-page *,
+    .services-page *::before,
+    .services-page *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

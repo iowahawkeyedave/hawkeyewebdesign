@@ -1,0 +1,95 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Layout from "../layouts/Layout.astro";
+
+const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? "";
+const formProviderName = import.meta.env.PUBLIC_CONTACT_FORM_PROVIDER_NAME ?? "";
+const formProviderPrivacyUrl = import.meta.env.PUBLIC_CONTACT_FORM_PROVIDER_PRIVACY_URL ?? "";
+
+if (formEndpoint && (!formProviderName || !formProviderPrivacyUrl)) {
+  throw new Error(
+    "A configured contact endpoint also requires PUBLIC_CONTACT_FORM_PROVIDER_NAME and PUBLIC_CONTACT_FORM_PROVIDER_PRIVACY_URL.",
+  );
+}
+---
+
+<Layout
+  title="Privacy Policy | Hawkeye Web Design"
+  description="How Hawkeye Web Design handles information submitted through this website."
+  noindex={false}
+>
+  <Header />
+  <main id="main-content" class="site-main">
+    <article class="section legal-page">
+      <div class="shell legal-page__content">
+        <p class="eyebrow">Privacy</p>
+        <h1>Privacy policy</h1>
+        <p class="legal-page__updated">Last updated July 30, 2026</p>
+
+        <h2>Information you choose to send</h2>
+        <p>
+          When you email Hawkeye Web Design or use the project inquiry form, you may provide your name, email address, business name, website address, timeline, and project details. This information is used only to review your inquiry, respond to you, and discuss potential services.
+        </p>
+
+        <h2>Form delivery</h2>
+        {
+          formEndpoint ? (
+            <p>
+              Project-form submissions are delivered through <a href={formProviderPrivacyUrl}>{formProviderName}</a>. That provider receives the information entered in the form so it can deliver the inquiry to Hawkeye Web Design. Its linked privacy policy explains its processing practices.
+            </p>
+          ) : (
+            <p>
+              Until a dedicated form-delivery provider is configured, the project form opens your own email application with the information filled in. Nothing is sent until you review the message and press Send.
+            </p>
+          )
+        }
+
+        <h2>Analytics and cookies</h2>
+        <p>
+          This website does not currently promise or depend on behavioral advertising. If privacy-respecting analytics or other cookies are introduced, the relevant provider and purpose will be disclosed here before use.
+        </p>
+
+        <h2>Retention and sharing</h2>
+        <p>
+          Inquiry details are retained only as long as reasonably needed to respond, maintain business records, or provide requested services. Hawkeye Web Design does not sell inquiry information. Information may be shared only with service providers needed to operate the business or when required by law.
+        </p>
+
+        <h2>Your choices</h2>
+        <p>
+          You may ask to review or delete inquiry information by emailing <a href="mailto:david@hawkeyewebdesign.dev">david@hawkeyewebdesign.dev</a>. Some records may need to be retained for legal, accounting, or security purposes.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          For privacy questions, email <a href="mailto:david@hawkeyewebdesign.dev">david@hawkeyewebdesign.dev</a>.
+        </p>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal-page__content {
+    max-width: 50rem;
+  }
+
+  .legal-page__updated {
+    margin-block: 1rem 3rem;
+    color: var(--color-muted);
+  }
+
+  .legal-page h2 {
+    margin-block: 2.5rem 0.75rem;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .legal-page p {
+    max-width: 70ch;
+  }
+
+  .legal-page a {
+    color: var(--color-accent);
+  }
+</style>

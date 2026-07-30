@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://hawkeyewebdesign.com/sitemap.xml
+Sitemap: https://hawkeyewebdesign.dev/sitemap-index.xml
 
 # Block common directories
 Disallow: /node_modules/
