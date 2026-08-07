@@ -2,6 +2,7 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../layouts/Layout.astro";
+import { servicePackages } from "../data/packages";
 
 const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? "";
 const formProviderName = import.meta.env.PUBLIC_CONTACT_FORM_PROVIDER_NAME ?? "";
@@ -58,7 +59,7 @@ if (formEndpoint && (!formProviderName || !formProviderPrivacyUrl)) {
             </div>
             <div>
               <dt>Typical launch target</dt>
-              <dd>One to two weeks after content is received</dd>
+              <dd>One to ten weeks, depending on package and scope</dd>
             </div>
             <div>
               <dt>Service area</dt>
@@ -103,9 +104,11 @@ if (formEndpoint && (!formProviderName || !formProviderPrivacyUrl)) {
               <label for="package">Which option looks closest?</label>
               <select id="package" name="package" required>
                 <option value="">Choose an option</option>
-                <option value="Starter">Starter — one page</option>
-                <option value="Business">Business — up to three pages</option>
-                <option value="Custom">Custom — larger or more complex</option>
+                {servicePackages.map((servicePackage) => (
+                  <option value={servicePackage.name}>
+                    {servicePackage.name} — {servicePackage.setupPrice} setup + {servicePackage.monthlyPrice}/mo
+                  </option>
+                ))}
                 <option value="Not sure">I’m not sure yet</option>
               </select>
               <p class="field-error" id="package-error" data-error-for="package"></p>

@@ -5,7 +5,8 @@ import PackageComparison from "../components/PackageComparison.astro";
 import Layout from "../layouts/Layout.astro";
 import {
   addOns,
-  carePlanDetails,
+  allPackageIncludes,
+  monthlyServiceDetails,
   clientResponsibilities,
   contactEmail,
   ownershipTerms,
@@ -19,7 +20,7 @@ const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Website 
 
 <Layout
   title="Website Packages & Services | Hawkeye Web Design"
-  description="Straightforward website packages for Eastern Iowa small businesses, with clear pricing, ownership, revision limits, optional care plans, and custom project options."
+  description="Straightforward website packages for Eastern Iowa small businesses, with clear setup fees, monthly service, ownership, revision limits, and custom project options."
 >
   <Header />
 
@@ -36,8 +37,9 @@ const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Website 
             North Liberty, and the surrounding corridor.
           </p>
           <p>
-            The target turnaround is one to two weeks after you supply the required content. Final
-            timing depends on scope and timely feedback.
+            Starter targets one to two weeks, Business two to three weeks, and Custom six to ten
+            weeks after you supply the required content. Final timing depends on scope and timely
+            feedback.
           </p>
           <a class="services-primary-action" href={emailHref}>Email David about your project</a>
         </div>
@@ -48,6 +50,24 @@ const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Website 
       <PackageComparison />
     </div>
 
+    <section class="services-section services-section--surface" aria-labelledby="included-title">
+      <div class="services-shell services-split">
+        <div>
+          <p class="services-eyebrow">Every package</p>
+          <h2 id="included-title">The essentials stay clear.</h2>
+          <p class="services-lede">
+            The setup fee gets the site built. The monthly service keeps the site supported after
+            launch, with no long-term contract.
+          </p>
+        </div>
+        <ul class="services-rule-list" aria-label="Included with every package">
+          {allPackageIncludes.map((item, index) => (
+            <li><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
     <section class="services-section services-section--surface" aria-labelledby="addons-title">
       <div class="services-shell services-split">
         <div>
@@ -55,7 +75,8 @@ const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Website 
           <h2 id="addons-title">Advanced features are quoted separately.</h2>
           <p class="services-lede">
             These features need discovery and custom estimating. Depending on complexity, they may
-            move a Starter or Business project into Custom scope.
+            move a Starter or Business project into Custom scope. Add-on pricing is shown where it is
+            predictable; larger growth and content work is quoted separately.
           </p>
         </div>
         <ul class="services-rule-list" aria-label="Available add-ons">
@@ -91,27 +112,28 @@ const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Website 
         <aside class="services-note" aria-labelledby="editing-note-title">
           <h3 id="editing-note-title">A note about content</h3>
           <p>
-            Light editing of supplied copy is fine. Substantive copywriting and brand identity work
-            are separate services, so they can be scoped and priced honestly before work starts.
+            Light editing of supplied copy is fine. Substantive copywriting, brand identity work, and
+            ongoing content production are separate services, so they can be scoped and priced honestly
+            before work starts.
           </p>
         </aside>
       </div>
     </section>
 
-    <section class="services-section services-section--surface" aria-labelledby="care-title">
+    <section class="services-section services-section--surface" id="monthly-service" aria-labelledby="care-title">
       <div class="services-shell services-care-grid">
         <div>
           <p class="services-eyebrow">Support after launch</p>
-          <h2 id="care-title">Care when you want it. No long-term commitment.</h2>
-          <p class="services-lede">{carePlanDetails.introduction}</p>
-          <p>{carePlanDetails.note}</p>
+          <h2 id="care-title">A monthly service that keeps the site moving.</h2>
+          <p class="services-lede">{monthlyServiceDetails.introduction}</p>
+          <p>{monthlyServiceDetails.note}</p>
         </div>
 
         <div class="services-care-details">
           <div>
-            <h3>Potential care-plan work</h3>
+            <h3>What monthly service can include</h3>
             <ul class="services-check-list">
-              {carePlanDetails.mayInclude.map((item) => <li>{item}</li>)}
+              {monthlyServiceDetails.mayInclude.map((item) => <li>{item}</li>)}
             </ul>
           </div>
           <div>

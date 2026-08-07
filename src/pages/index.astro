@@ -16,7 +16,7 @@ import { servicePackages } from "../data/packages";
       <div class="shell hero__grid">
         <div class="hero__content">
           <p class="eyebrow">Web design for Eastern Iowa small businesses</p>
-          <h1 id="hero-title">A better website for your business. <span>Live in 1–2 weeks.</span></h1>
+          <h1 id="hero-title">A better website for your business. <span>Supported after launch.</span></h1>
           <p class="hero__lead">
             Fast, professional websites built by a local developer with ten years of experience. Clear pricing, practical support, and no agency runaround.
           </p>
@@ -51,7 +51,7 @@ import { servicePackages } from "../data/packages";
       <div class="shell proof-rail" aria-label="Why work with Hawkeye Web Design">
         <p>10 years building for the web</p>
         <p>You own the finished files</p>
-        <p>No long-term care commitment</p>
+        <p>Month-to-month service</p>
         <p>Eastern Iowa, locally accountable</p>
       </div>
     </section>
@@ -73,10 +73,18 @@ import { servicePackages } from "../data/packages";
             <article class:list={["package-teaser", { "package-teaser--featured": servicePackage.id === "business" }]}>
               <p class="package-teaser__fit">{servicePackage.bestFor}</p>
               <h3>{servicePackage.name}</h3>
-              <p class="package-teaser__price">
-                <strong>{servicePackage.id === "custom" ? "From " : ""}{servicePackage.price}</strong>
-                <span>{servicePackage.priceLabel}</span>
-              </p>
+              <div class="package-teaser__price">
+                <div class="package-teaser__price-block">
+                  <span class="package-teaser__price-label">Setup</span>
+                  <strong>{servicePackage.setupPrice}</strong>
+                  <span>{servicePackage.setupPriceLabel}</span>
+                </div>
+                <div class="package-teaser__price-block">
+                  <span class="package-teaser__price-label">Monthly</span>
+                  <strong>{servicePackage.monthlyPrice}</strong>
+                  <span>{servicePackage.monthlyPriceLabel}</span>
+                </div>
+              </div>
               <p class="package-teaser__scope">{servicePackage.scope[0]}</p>
               <p class="package-teaser__revision">{servicePackage.revisions}</p>
               <a href={`/services#${servicePackage.id}`}>See {servicePackage.name.toLowerCase()} details <span aria-hidden="true">→</span></a>
@@ -85,7 +93,7 @@ import { servicePackages } from "../data/packages";
         </div>
 
         <p class="packages-preview__note">
-          Optional care plans start at $97/month. Hosting, domain management, full copywriting, and branding are separate.
+          Monthly service starts at $150/month and includes hosting, SSL, backups, security, and defined updates. Domain registration, third-party software, full copywriting, branding, and additional content production are separate.
         </p>
       </div>
     </section>
@@ -144,17 +152,17 @@ import { servicePackages } from "../data/packages";
     <section class="section care-section" aria-labelledby="care-title">
       <div class="shell care-section__grid">
         <div>
-          <p class="eyebrow">Support after launch</p>
-          <h2 id="care-title">Maintenance when you want it. Ownership either way.</h2>
+          <p class="eyebrow">Ongoing service</p>
+          <h2 id="care-title">A site that keeps working after launch.</h2>
         </div>
         <div class="care-section__copy">
           <p>
-            Optional care plans can cover limited content requests, dependency and security updates, uptime monitoring, analytics checks, and agreed technical SEO tasks.
+            Every package includes monthly service after launch: hosting, SSL, backups, security updates, defined site changes, support, and reporting.
           </p>
           <p>
-            Prefer to manage the site yourself? That is fine. There is no long-term care commitment, and cancelling maintenance does not take away the project files you paid for.
+            It stays month to month, and you keep the delivered website files after the setup or project fee is paid. The service agreement defines request limits, response expectations, and any third-party costs.
           </p>
-          <a class="text-link" href="/services#care-plans">See care-plan details</a>
+          <a class="text-link" href="/services#monthly-service">See monthly service details</a>
         </div>
       </div>
     </section>
@@ -459,20 +467,34 @@ import { servicePackages } from "../data/packages";
 
   .package-teaser__price {
     display: grid;
-    gap: 0.15rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
     margin: 0.75rem 0 1.5rem;
+  }
+
+  .package-teaser__price-block {
+    display: grid;
+    gap: 0.15rem;
   }
 
   .package-teaser__price strong {
     font-family: var(--font-display);
-    font-size: 2.25rem;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
     line-height: 1;
   }
 
-  .package-teaser__price span,
+  .package-teaser__price-block > span:last-child,
   .package-teaser__revision {
     color: #5f5949;
     font-size: 0.875rem;
+  }
+
+  .package-teaser__price-label {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .package-teaser__scope {
