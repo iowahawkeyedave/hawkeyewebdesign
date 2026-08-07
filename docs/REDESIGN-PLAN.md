@@ -10,8 +10,8 @@ Privacy, Terms, and a custom 404 page remain utility routes outside the primary 
 
 ### Primary routes
 
-- `/`: Positioning, service-area context, package preview, process, founder credibility, care-plan summary, and primary email CTA.
-- `/services`: Full package comparison, ownership, revision limits, client responsibilities, add-ons, care plans, process, and FAQs.
+- `/`: Positioning, service-area context, package preview, process, founder credibility, monthly-service summary, and primary email CTA.
+- `/services`: Full package comparison, ownership, revision limits, client responsibilities, add-ons, monthly service, process, and FAQs.
 - `/contact`: Short project inquiry form, direct email address, two-business-day response expectation, and privacy reassurance.
 
 ### Utility routes
@@ -32,23 +32,23 @@ Privacy, Terms, and a custom 404 page remain utility routes outside the primary 
 1. Header with typographic wordmark, Services, Contact, and one email CTA.
 2. Hero focused on local small businesses and the one-to-two-week delivery target.
 3. Plain text proof rail with ten years of development experience, local service area, transparent ownership, and no long-term care commitment. It must not use centered metrics or four equal cards.
-4. Package preview with visible starting prices and clear best-fit guidance.
+4. Package preview with visible setup and monthly prices and clear best-fit guidance.
 5. Three-step process: send content, review the build, launch and own the files.
 6. Founder section for David Cornish, initially text-led and ready for a future portrait and biography.
-7. Care-plan summary distinguishing website maintenance from copywriting, branding, hosting, and domain management.
+7. Monthly-service summary distinguishing website support from copywriting, branding, domain management, and content production.
 8. Final email CTA and compact footer.
 
 ### Services
 
 1. Short page introduction and package-selection guidance.
 2. Structured package comparison:
-   - Starter: $250 setup, one page, one revision round, optional $97/month care.
-   - Business: $500 setup, up to three pages, two revision rounds, $250 per additional page, optional $97/month care.
-   - Custom: Starting at $2,500, proposal-defined revisions, optional care starting around $250/month.
+   - Starter: $750 setup, one page, one revision round, $150/month service.
+   - Business: $1,500 setup, up to three pages, two revision rounds, $250–$300 per additional page, $399/month service.
+   - Custom: From $5,000 setup, proposal-defined revisions, $999/month service starting point; content production quoted separately.
 3. Advanced features and add-ons quoted separately.
 4. Client responsibilities: final copy, logo, images, timely approvals, and purchased stock licenses.
-5. Ownership and cancellation: completed files transfer after setup/project payment; care may be cancelled without a long-term commitment.
-6. Care-plan inclusions and exclusions.
+5. Ownership and cancellation: completed files transfer after setup/project payment; monthly service may be cancelled without a long-term commitment.
+6. Monthly-service inclusions and exclusions.
 7. Concise FAQ covering timing, edits, SEO scope, ownership, hosting, and next steps.
 8. Email CTA.
 
@@ -78,7 +78,7 @@ Privacy, Terms, and a custom 404 page remain utility routes outside the primary 
 - `src/components/Footer.astro`: Verified contact and utility links only.
 - `src/components/PackageComparison.astro`: Static, semantic package comparison.
 - `src/components/ContactForm.astro`: Accessible form structure with configurable submission endpoint.
-- `src/data/packages.ts`: Single source of truth for prices, scope, revisions, ownership, and care plans.
+- `src/data/packages.ts`: Single source of truth for prices, scope, revisions, ownership, and monthly service.
 - `src/styles/globals.css`: Complete token-based visual system from `DESIGN.md`.
 
 ### Contact delivery
@@ -147,7 +147,7 @@ The endpoint must not be hard-coded until the provider is selected and verified.
 
 - Primary navigation contains only Home, Services, Contact, and one email action.
 - A first-time visitor can identify the audience, service area, starting prices, ownership terms, and next step from Home.
-- Every package has a best-fit customer, scope, price, revision limit, ownership rule, and care-plan option.
+- Every package has a best-fit customer, scope, setup price, monthly service price, revision limit, and ownership rule.
 - No fabricated client, project, testimonial, metric, address, phone number, or business claim remains.
 - Contact inquiries reach `david@hawkeyewebdesign.dev` and expose accessible success and failure feedback.
 - The site meets the `PRODUCT.md` and `DESIGN.md` rules.
@@ -161,6 +161,6 @@ The endpoint must not be hard-coded until the provider is selected and verified.
 - David Cornish biography and optional portrait.
 - Confirmed contact-form provider and any required credentials.
 - Final service agreement, privacy language, and terms review.
-- Final care-plan request limits and reporting cadence.
+- Final monthly-service request limits and reporting cadence.
 - Social-sharing image or permission to create one.
 - Any authentic client work, testimonials, or results approved for later publication.

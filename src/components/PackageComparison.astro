@@ -16,8 +16,8 @@ const inquiryHref = (packageName: string) =>
     <p class="package-comparison__label">Package comparison</p>
     <h2 id="package-comparison-heading">A clear starting point for the work you need</h2>
     <p>
-      Choose by scope, not guesswork. Advanced features are estimated separately and may move a
-      project into Custom scope.
+      Every package starts with a one-time setup fee and continues with a flat monthly service.
+      Advanced features and work beyond the agreed scope are quoted separately.
     </p>
   </div>
 
@@ -27,10 +27,18 @@ const inquiryHref = (packageName: string) =>
         <div class="package__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
         <header>
           <h3 id={`${projectPackage.id}-name`}>{projectPackage.name}</h3>
-          <p class="package__price">
-            <strong>{projectPackage.price}</strong>
-            <span>{projectPackage.priceLabel}</span>
-          </p>
+          <div class="package__prices">
+            <p class="package__price">
+              <span class="package__price-label">Setup</span>
+              <strong>{projectPackage.setupPrice}</strong>
+              <span>{projectPackage.setupPriceLabel}</span>
+            </p>
+            <p class="package__price">
+              <span class="package__price-label">Monthly</span>
+              <strong>{projectPackage.monthlyPrice}</strong>
+              <span>{projectPackage.monthlyPriceLabel}</span>
+            </p>
+          </div>
           <p class="package__fit">{projectPackage.bestFor}</p>
         </header>
 
@@ -54,16 +62,17 @@ const inquiryHref = (packageName: string) =>
             </div>
           )}
           <div>
-            <dt>File ownership</dt>
-            <dd>{projectPackage.ownership}</dd>
+            <dt>Monthly service</dt>
+            <dd>
+              <ul>
+                {projectPackage.monthlyService.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              <span>{projectPackage.monthlyService.commitment}</span>
+            </dd>
           </div>
           <div>
-            <dt>Optional care</dt>
-            <dd>
-              <strong>{projectPackage.carePlan.price}</strong>
-              {projectPackage.carePlan.qualifier && <span>{projectPackage.carePlan.qualifier}</span>}
-              <span>{projectPackage.carePlan.commitment}</span>
-            </dd>
+            <dt>File ownership</dt>
+            <dd>{projectPackage.ownership}</dd>
           </div>
         </dl>
 
@@ -141,19 +150,32 @@ const inquiryHref = (packageName: string) =>
     line-height: 1;
   }
 
+  .package__prices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
   .package__price {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
     color: var(--color-muted);
+  }
+
+  .package__price-label {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .package__price strong {
     color: var(--color-text);
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(1.65rem, 4vw, 2.5rem);
     line-height: 1;
   }
 

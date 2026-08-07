@@ -14,12 +14,12 @@ The website turns local business owners into qualified email inquiries by making
 
 The public offer consists of:
 
-- **Starter:** $250 setup for a one-page website and one revision round, with an optional $97/month care plan.
-- **Business:** $500 bundled setup for up to three pages and two revision rounds, $250 per additional page, with an optional $97/month care plan.
-- **Custom:** Starting at $2,500 with proposal-defined revisions, for larger scopes or features that need discovery and custom estimating. An optional care plan starts around $250/month based on complexity.
-- **Add-ons:** Features such as booking, e-commerce, memberships, and custom integrations are estimated separately and may move a project into Custom scope.
+- **Starter:** $750 setup for a one-page landing site and one revision round, plus $150/month for hosting, security, support, defined updates, and reporting.
+- **Business:** $1,500 setup for up to three pages and two revision rounds, $250–$300 per additional page, plus $399/month for defined updates, local visibility support, reporting, and related service work.
+- **Custom:** From $5,000 setup with proposal-defined revisions, for larger scopes or features that need discovery and custom estimating. Monthly service starts at $999; content production is quoted separately.
+- **Add-ons:** Extra pages, professional copywriting, logo or brand refresh work, missed-call text-back, paid ads management, and complex features are priced separately.
 
-Clients own their domain, supplied content, the rights or licenses they purchase for third-party assets, and the custom source and build files delivered after paying the setup or project fee. Third-party fonts, libraries, stock assets, and services remain subject to their original licenses. Care plans have no long-term commitment. Their final service agreement will define request limits, supported hosting access, reporting cadence, security and dependency updates, uptime monitoring, analytics checks, and technical/on-page SEO tasks without promising rankings or traffic growth. Copywriting, branding, ongoing content production, social media management, hosting, and domain management are outside the standard offer. Clients provide final copy, logo, and imagery; light editing is allowed, while substantive copywriting and branding are separate services.
+Clients own their domain, supplied content, the rights or licenses they purchase for third-party assets, and the custom source and build files delivered after paying the setup or project fee. Third-party fonts, libraries, stock assets, platforms, and services remain subject to their original licenses. Monthly service is month to month with no long-term contract. The final service agreement will define request limits, supported hosting access, response expectations, reporting cadence, security and dependency updates, analytics checks, and technical/local-search tasks without promising rankings, traffic, or leads. Domain registration, third-party software, transaction fees, paid ad spend, substantive copywriting, branding, social media management, and content production beyond the agreed scope are separate. Clients provide final copy, logo, and imagery; light editing is allowed.
 
 ## Brand Personality
 

@@ -54,7 +54,7 @@ The legacy `/about` and `/portfolio` routes currently emit static fallback redir
 
 ## Content and pricing
 
-Package details and shared service policies live in `src/data/packages.ts`. Update that file first when pricing, included revisions, care-plan terms, or ownership language changes.
+Package details and shared service policies live in `src/data/packages.ts`. Update that file first when pricing, included revisions, monthly-service terms, or ownership language changes.
 
 ## License
 
